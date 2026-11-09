@@ -57,7 +57,7 @@ const skills = [
   { name: "Terminal CLI", level: 75, category: "Tools" },
   { name: "Git / GitHub", level: 80, category: "Tools" },
   { name: "Notion", level: 70, category: "Tools" },
-  { name: "Microsift Suite", level: 90, category: "Tools" },
+  { name: "Microsoft Suite", level: 90, category: "Tools" },
   { name: "Adobe Creative Suite", level: 95, category: "Tools" },
   { name: "Affinity", level: 85, category: "Tools" },
   { name: "Figma", level: 35, category: "Tools" },
