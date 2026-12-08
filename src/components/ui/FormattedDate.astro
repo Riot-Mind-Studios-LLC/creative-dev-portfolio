@@ -1,0 +1,17 @@
+---
+type Props = {
+  pubDate: Date;
+};
+
+const { pubDate } = Astro.props;
+---
+
+<time datetime={pubDate.toISOString()}>
+  <strong>
+    {/* timeZone UTC: post dates are stored as midnight UTC; local time would show the day before */}
+    {pubDate.toLocaleDateString("en-US", {
+      dateStyle: "long",
+      timeZone: "UTC",
+    })}
+  </strong>
+</time>

@@ -1,0 +1,28 @@
+---
+// imports
+import Layout from "@/layouts/Layout.astro"; // import Layout
+import Hero from "@/components/Hero.astro"; // import Hero component
+import { withBase } from "@/lib/url"; // base-path helper
+---
+
+<Layout title="404 | Page not found">
+  {/* hero component */}
+  <Hero
+    title="Why are you here?"
+    content="I do not think it means what you think it means. Go home."
+    links={[
+      {
+        href: withBase("/Adrian_V_Resume_2026.pdf"),
+        name: "Download CV",
+        variant: "secondary",
+        size: "lg",
+      },
+      {
+        href: withBase("/"),
+        name: "Go Home",
+        variant: "primary",
+        size: "lg",
+      },
+    ]}
+  />
+</Layout>

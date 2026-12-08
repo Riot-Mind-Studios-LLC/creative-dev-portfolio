@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <p>
+    &copy; <span id="copyright">{new Date().getFullYear()}</span> Adrian
+    Velazquez. All rights reserved.
+  </p>
+</footer>
+
+<script>
+  const copyrightSpan = document.getElementById(
+    "copyright",
+  ) as unknown as HTMLSpanElement;
+  copyrightSpan.textContent = new Date().getFullYear().toString();
+</script>

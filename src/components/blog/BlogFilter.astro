@@ -1,0 +1,46 @@
+---
+// BlogFilter: the tag filter row under the blog hero.
+// Every pill is a link: "All" goes to /blog, each tag goes to /blog/tag/<slug>,
+// which lists every post with that tag across all pages. No JavaScript needed.
+// Pill styles match the Skills tabs: active = teal, inactive = light gray.
+
+import { blogTags } from "@/data/blogTags";
+import { withBase } from "@/lib/url";
+
+type Props = {
+  active?: string; // slug of the current tag; leave out on /blog ("All" is active)
+};
+
+const { active } = Astro.props;
+
+const pills = [
+  { label: "All", href: withBase("blog"), isActive: !active },
+  ...blogTags.map((tag) => ({
+    label: tag.name,
+    href: withBase(`blog/tag/${tag.slug}`),
+    isActive: tag.slug === active,
+  })),
+];
+---
+
+{/* aria-current="page" tells screen readers which filter is on */}
+<nav class="site-container" aria-label="Filter posts by tag">
+  <ul class="flex flex-wrap gap-3">
+    {pills.map((pill) => (
+      <li>
+        <a
+          href={pill.href}
+          aria-current={pill.isActive ? "page" : undefined}
+          class:list={[
+            "block rounded-full px-5 py-2 text-base transition-colors duration-300",
+            pill.isActive
+              ? "bg-primary text-primary-foreground"
+              : "bg-secondary/70 text-foreground hover:bg-secondary",
+          ]}
+        >
+          {pill.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

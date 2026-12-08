@@ -1,0 +1,110 @@
+---
+// ProjectCard: one project card, ported from the card markup in React's Projects.jsx.
+// Used by the home page (3 random projects) and the /projects page (all projects + mini-apps).
+// Behavior matches React: hovering the card zooms the image, turns the title teal, nudges the
+// arrow, and shows a round arrow button on the image that opens the project in a new tab.
+// Mini-apps have no image or link; their live React app goes in the slot.
+
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import TechIcons from "@/components/TechIcons.astro";
+import type { TechKey } from "@/data/tech";
+
+type Props = {
+  title: string;
+  description: string;
+  tech: TechKey[]; // logo row (keys from src/data/tech.ts)
+  methods: string[]; // text row: production and operations methods
+  image?: ImageMetadata;
+  link?: string;
+  delay?: number; // fade-in delay in ms (React staggered cards by 100ms each)
+  class?: string;
+};
+
+const { title, description, tech, methods, image, link, delay = 0, class: className, ...rest } = Astro.props;
+
+// lucide ArrowUpRight, same icon React uses
+const arrowPaths = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>';
+const iconAttrs = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "2",
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "aria-hidden": "true",
+} as const;
+---
+
+<article
+  class:list={["group glass animate-fade-in overflow-hidden rounded-2xl", className]}
+  style={`animation-delay: ${delay}ms`}
+  {...rest}
+>
+  {image && (
+    <div class="relative aspect-video overflow-hidden">
+      {/* Astro's Image makes smaller, modern-format copies of the large PNGs at build time */}
+      <Image
+        src={image}
+        alt={title}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        class="h-full w-full object-cover transition-transform duration-900 group-hover:scale-110"
+      />
+      {link && (
+        /* overlay button: fades in on hover, and on keyboard focus so it's never invisible while focused */
+        <div class="absolute inset-0 flex items-center justify-center gap-4 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100">
+          <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${title} (opens in a new tab)`}
+            class="glass rounded-full p-3 transition-all hover:bg-primary hover:text-primary-foreground"
+          >
+            <svg class="size-5" {...iconAttrs} set:html={arrowPaths} />
+          </a>
+        </div>
+      )}
+    </div>
+  )}
+
+  <div class="space-y-4 p-6">
+    <div class="flex items-start justify-between">
+      <h3 class="text-xl font-semibold transition-colors group-hover:text-primary">{title}</h3>
+      {link && (
+        <svg
+          class="size-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-primary"
+          {...iconAttrs}
+          set:html={arrowPaths}
+        />
+      )}
+    </div>
+
+    <p class="text-sm text-muted-foreground">{description}</p>
+
+    {/* live mini-app (projects page only); scrolls inside the card like React's max-h-80 box.
+         demo-app (global.css) gives it React's default text and heading sizes */}
+    {Astro.slots.has("default") && (
+      <div class="demo-app max-h-80 overflow-y-auto">
+        <slot />
+      </div>
+    )}
+
+    <div class="space-y-3">
+      {/* top row: logos for the tools used (shared component, also used by Experience) */}
+      <TechIcons tech={tech} />
+
+      {/* bottom row: production and operations methods, as text (same pill style as before) */}
+      {methods.length > 0 && (
+        <ul class="flex flex-wrap gap-2" aria-label="Methods">
+          {methods.map((method) => (
+            <li class="rounded-full border border-border/50 bg-surface px-4 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary">
+              {method}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</article>

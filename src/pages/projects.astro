@@ -1,0 +1,64 @@
+---
+// /projects page: every project, then the React mini-apps (which never appear on the home page)
+
+// layout
+import Layout from "@/layouts/Layout.astro";
+
+// components
+import ProjectsSection from "@/components/home/Projects.astro"; // named ...Section so it doesn't clash with this page's own name
+import ProjectCard from "@/components/ProjectCard.astro";
+import Link from "@/components/ui/Link.astro";
+
+// React mini-apps (copied unchanged from Modern-Portfolio/src/components/demos)
+import ListBuilder from "@/components/demos/ListBuilder.jsx";
+import ExpenseTrackerApp from "@/components/demos/ExpenseTrackerApp.jsx";
+import WeatherApp from "@/components/demos/WeatherApp.jsx";
+import QuotesApp from "@/components/demos/QuotesApp.jsx";
+
+// data
+import { miniApps } from "@/data/projects";
+import { withBase } from "@/lib/url";
+---
+
+<Layout title="Projects | Adrian Velazquez">
+  {/* all regular projects, with the section header as the page title */}
+  <ProjectsSection all />
+
+  {/* React Work: the mini-apps, each running live on its card */}
+  <section id="react-work" class="relative overflow-hidden pt-16">
+    <div class="relative z-10 container mx-auto px-6">
+      <div class="mx-auto mb-16 text-center">
+        <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">React Work</span>
+        <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+          Single page, <span class="font-serif font-normal text-primary italic">mini applications.</span>
+        </h2>
+        <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+          Four small React apps built with JSX and Vite, covering state management, input validation, full CRUD, and
+          live data from public APIs. Each one is a focused exercise in a core React pattern.
+        </p>
+      </div>
+
+      <ul class="grid gap-8 md:grid-cols-2">
+        {miniApps.map((app, idx) => (
+          <li>
+            <ProjectCard class="h-full" title={app.title} description={app.description} tech={app.tech} methods={app.methods} delay={(idx + 1) * 100}>
+              {/*
+                client:visible = Astro loads React and starts this app only when the card scrolls
+                into view, so the rest of the page loads without any React code
+              */}
+              {app.demo === "ListBuilder" && <ListBuilder client:visible />}
+              {app.demo === "ExpenseTrackerApp" && <ExpenseTrackerApp client:visible />}
+              {app.demo === "WeatherApp" && <WeatherApp client:visible />}
+              {app.demo === "QuotesApp" && <QuotesApp client:visible />}
+            </ProjectCard>
+          </li>
+        ))}
+      </ul>
+
+      {/* back home: light gray, same as the button on the post pages */}
+      <div class="mt-16 flex justify-center">
+        <Link href={withBase("")} variant="neutral">Back to Home</Link>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,42 @@
+---
+// components
+import Heading from "../ui/Heading.astro";
+
+// assets
+import HeroImage from "@/assets/profile-image.jpg"; // import the hero image
+
+// helpers
+import { withBase } from "@/lib/url"; // base-path helper for the favicon link
+
+// label = the teal text after the heading: "Page 2" on /blog, the tag name on tag pages
+type Props = {
+  currentPage?: number;
+  label?: string;
+};
+
+const { currentPage = 1, label } = Astro.props;
+---
+
+<section aria-label="Hero Section" class="blog-hero site-container">
+  {/* avatar: same photo-to-logo hover as the home hero, at 90px (hero-avatar-sm in global.css) */}
+  <div class="hero-avatar hero-avatar-sm">
+    <img class="hero-photo" src={HeroImage.src} alt="Adrian Velazquez" />
+    <img
+      class="hero-logo"
+      src={withBase("favicon.svg")}
+      alt=""
+      aria-hidden="true"
+    />
+  </div>
+  <div class="blog-hero-text">
+    <Heading tagName="h1" tagSize="h2">
+      Current writings
+      <span>{label ?? `Page ${currentPage}`}</span>
+    </Heading>
+    <p>
+      I like to write about productivity, web development, design, and my
+      experiences through case-studies. Get a sense of what it’s like to work
+      with me and understand my process.
+    </p>
+  </div>
+</section>

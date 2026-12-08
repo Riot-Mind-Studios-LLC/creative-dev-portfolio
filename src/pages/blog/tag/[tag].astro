@@ -1,0 +1,48 @@
+---
+// Tag page: /blog/tag/<slug>, every post with that tag from all pages, newest first.
+// One page is built per tag in src/data/blogTags.ts. No pagination: no tag has
+// enough posts to need it yet.
+
+import BlogCard from "@/components/blog/BlogCard.astro";
+import BlogHero from "@/components/blog/BlogHero.astro";
+import BlogFilter from "@/components/blog/BlogFilter.astro";
+import Link from "@/components/ui/Link.astro";
+import Layout from "@/layouts/Layout.astro";
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import { blogTags } from "@/data/blogTags";
+import { withBase } from "@/lib/url";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("blog", ({ data }) => !data.isDraft);
+  return blogTags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tag,
+      posts: posts
+        .filter((post) => post.data.tags.includes(tag.name))
+        .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, posts } = Astro.props;
+const count = `${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
+---
+
+<Layout title={`${tag.name} | Writings | Adrian Velazquez`} description={`Posts by Adrian Velazquez tagged ${tag.name}.`}>
+  {/* the teal label shows the tag and how many posts it has */}
+  <BlogHero label={`${tag.name} · ${count}`} />
+  <BlogFilter active={tag.slug} />
+  <div class="site-container">
+    <section aria-label={`Posts tagged ${tag.name}`} class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, idx) => (
+        <BlogCard class="h-full" tagName="h2" post={post} delay={(idx + 1) * 100} />
+      ))}
+    </section>
+    {/* back to every post (same gray button as the pagination) */}
+    <div class="flex justify-center pt-10">
+      <Link href={withBase("blog")} variant="neutral">All Posts</Link>
+    </div>
+  </div>
+</Layout>

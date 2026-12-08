@@ -1,0 +1,114 @@
+---
+// Projects section: header + project cards, ported from React's Projects.jsx.
+//   <Projects />      home page: 3 projects, picked at random on every visit
+//   <Projects all />  /projects page: every project, header as the page's h1
+// Mini-apps are not here; they render on the /projects page only.
+
+import ProjectCard from "@/components/ProjectCard.astro";
+import Link from "@/components/ui/Link.astro";
+import { projects } from "@/data/projects";
+import { withBase } from "@/lib/url";
+
+type Props = {
+  all?: boolean;
+};
+
+const { all = false } = Astro.props;
+
+const homeCount = 3; // how many projects the home page shows
+const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
+---
+
+{/* id="projects" = this section's anchor; pt-32 clears the fixed nav */}
+<section id="projects" class="relative overflow-hidden pt-32">
+  {/* soft teal and pink glows (decorative) */}
+  <div
+    class="absolute top-1/4 right-0 size-96 rounded-full bg-primary/5 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute bottom-1/4 left-0 size-64 rounded-full bg-highlight/5 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 container mx-auto px-6">
+    {/* section header: centered, same headline size and copy width as the hero */}
+    <div class="mx-auto mb-16 text-center">
+      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">
+        Dynamic Creative Projects
+      </span>
+      <Heading class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+        Animation{" "}
+        <span class="font-serif font-normal text-primary italic">
+          &amp; dynamic digital display.
+        </span>
+      </Heading>
+      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+        HTML5 banner campaigns for major brands, a client-facing staging site
+        for banner review, and live API-driven modules, alongside a
+        scroll-driven launch page, a feed-driven DCO banner set, and a
+        weather-reactive digital out-of-home billboard. Selected work also
+        includes stand alone React apps and an html5 ad validator platform.
+      </p>
+    </div>
+
+    {/*
+      cards: React's 2-column grid; the home page goes 3 across on large screens to fit its 3 cards.
+      Home: every project is in the HTML, only the first 3 visible; the script below swaps in
+      a random 3 before the page paints (without JavaScript, the first 3 stay).
+    */}
+    <ul
+      id={all ? undefined : "home-projects"}
+      class:list={["grid gap-8 md:grid-cols-2", !all && "lg:grid-cols-3"]}
+    >
+      {projects.map((project, idx) => (
+        <li hidden={!all && idx >= homeCount}>
+          <ProjectCard
+            class="h-full"
+            title={project.title}
+            description={project.description}
+            image={project.image}
+            link={project.link}
+            tech={project.tech}
+            methods={project.methods}
+            delay={(idx + 1) * 100}
+          />
+        </li>
+      ))}
+    </ul>
+
+    {!all && // is:inline = runs right here while the page loads (not bundled and deferred),
+    // so the random 3 are in place before the first paint
+
+    <script is:inline define:vars={{ homeCount }}>
+      (() => {
+        const list = document.getElementById("home-projects");
+        const items = Array.from(list.children);
+
+        // shuffle a copy (Fisher-Yates: swap each item with a random earlier one)
+        const shuffled = [...items];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
+        // show the first 3 of the shuffle, in shuffled order, with React's 100ms stagger
+        items.forEach((li) => (li.hidden = true));
+        shuffled.slice(0, homeCount).forEach((li, pos) => {
+          li.hidden = false;
+          li.firstElementChild.style.animationDelay = `${(pos + 1) * 100}ms`;
+          list.appendChild(li); // move to the end = put in display order
+        });
+      })();
+    </script>}
+
+    {!all && (
+      // home page only: button to the full /projects page (outline style, like Download CV)
+      <div class="mt-12 flex justify-center">
+        <Link href={withBase("projects")} variant="secondary">
+          View All Projects
+        </Link>
+      </div>
+    )}
+  </div>
+</section>

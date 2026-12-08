@@ -1,0 +1,48 @@
+---
+// Writings: home page section with the 3 newest blog posts.
+// Header follows the same pattern as the other sections (eyebrow, headline, copy).
+// The nav's Writings link still goes to the full /blog page.
+
+import { getCollection } from "astro:content";
+import BlogCard from "@/components/blog/BlogCard.astro";
+import Link from "@/components/ui/Link.astro";
+import { withBase } from "@/lib/url";
+
+const homeCount = 3; // how many posts the home page shows
+
+// newest first, drafts left out
+const posts = (await getCollection("blog", ({ data }) => !data.isDraft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, homeCount);
+---
+
+{/* id="writings" = this section's anchor; pt-32 matches the other sections' spacing */}
+<section id="writings" class="relative overflow-hidden pt-32">
+  <div class="relative z-10 container mx-auto px-6">
+    {/* section header: centered, same headline size and copy width as the hero */}
+    <div class="mx-auto mb-16 text-center">
+      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Writings</span>
+      <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+        Lessons from <span class="font-serif font-normal text-primary italic">the work.</span>
+      </h2>
+      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+        Notes on building banners at volume, rebuilding my tools for GSAP 3, learning React &amp; Astro, and running a job search
+        in a shrinking market, written as I go, mistakes included.
+      </p>
+    </div>
+
+    {/* same grid as the home page projects: 2 across from md, 3 across from lg */}
+    <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, idx) => (
+        <li>
+          <BlogCard class="h-full" post={post} tagName="h3" delay={(idx + 1) * 100} />
+        </li>
+      ))}
+    </ul>
+
+    {/* button to the full /blog page (outline style, same as View All Projects) */}
+    <div class="mt-12 flex justify-center">
+      <Link href={withBase("blog")} variant="secondary">View All Writings</Link>
+    </div>
+  </div>
+</section>

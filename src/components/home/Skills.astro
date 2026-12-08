@@ -1,0 +1,187 @@
+---
+// Skills: ported from Modern-Portfolio/src/sections/Skills.jsx
+// React kept the active tab in useState and re-rendered the list. Here every card is
+// rendered once as HTML, and the script below shows only the active category's cards.
+
+// skills list: add, remove, or edit items here
+// level = 0-100 (bar width and the % label); 85+ shows the % in bold teal
+const skills = [
+  // Development
+  { name: "HTML 5", level: 95, category: "Development" },
+  { name: "CSS 3", level: 95, category: "Development" },
+  { name: "JavaScript ES6", level: 85, category: "Development" },
+  { name: "Vite", level: 40, category: "Development" },
+  { name: "React", level: 40, category: "Development" },
+  { name: "Typescript", level: 35, category: "Development" },
+  { name: "Tailwind CSS", level: 55, category: "Development" },
+  { name: "Astro", level: 40, category: "Development" },
+  { name: "GSAP", level: 95, category: "Development" },
+  { name: "Claude Code", level: 85, category: "Development" },
+  { name: "NPM", level: 80, category: "Development" },
+  { name: "Sass", level: 75, category: "Development" },
+  // Production
+  { name: "Rich-Media Ad Banners", level: 100, category: "Production" },
+  { name: "Dynamic Creative Optimization", level: 85, category: "Production" },
+  { name: "Digital Out-of-Home", level: 85, category: "Production" },
+  { name: "RESTful APIs", level: 75, category: "Production" },
+  { name: "Programmatic Development", level: 75, category: "Production" },
+  { name: "Single-Page Applications", level: 60, category: "Production" },
+  { name: "Dynamic Creative", level: 70, category: "Production" },
+  { name: "Agentic Production", level: 90, category: "Production" },
+  { name: "IAB Specs", level: 95, category: "Production" },
+  { name: "Animation", level: 95, category: "Production" },
+  { name: "Click Tags", level: 80, category: "Production" },
+  { name: "HTML 5 Validation", level: 100, category: "Production" },
+  // Operations
+  { name: "Google Ad Manager", level: 75, category: "Operations" },
+  { name: "Content-based Development", level: 55, category: "Operations" },
+  { name: "Meta Business Suite", level: 85, category: "Operations" },
+  { name: "Shopify Analytics", level: 85, category: "Operations" },
+  { name: "Google Analytics", level: 65, category: "Operations" },
+  { name: "Campaign Trafficking", level: 50, category: "Operations" },
+  { name: "Ad Server Delivery", level: 75, category: "Operations" },
+  { name: "Component-based Development", level: 55, category: "Operations" },
+  { name: "Production Documentation", level: 85, category: "Operations" },
+  { name: "Meta Ads Manager", level: 65, category: "Operations" },
+  { name: "Google Business Suite", level: 90, category: "Operations" },
+  { name: "Creative QA", level: 95, category: "Operations" },
+  // Tools
+  { name: "VS Code", level: 95, category: "Tools" },
+  { name: "Chrome Dev Tools", level: 95, category: "Tools" },
+  { name: "Terminal CLI", level: 75, category: "Tools" },
+  { name: "Git / GitHub", level: 80, category: "Tools" },
+  { name: "Notion", level: 70, category: "Tools" },
+  { name: "Microsoft Suite", level: 90, category: "Tools" },
+  { name: "Adobe Creative Suite", level: 95, category: "Tools" },
+  { name: "Affinity", level: 85, category: "Tools" },
+  { name: "Figma", level: 35, category: "Tools" },
+  { name: "Asana", level: 75, category: "Tools" },
+  { name: "Shopify", level: 95, category: "Tools" },
+  { name: "Canva", level: 90, category: "Tools" },
+];
+
+// tab order; the first one is open on page load (React's useState default)
+const categories = ["Development", "Production", "Operations", "Tools"];
+const defaultCategory = categories[0];
+
+// tab classes from React: active = teal fill, inactive = light gray
+const activeTab = ["bg-primary", "text-primary-foreground"];
+const inactiveTab = [
+  "bg-secondary/70",
+  "text-foreground",
+  "hover:bg-secondary",
+];
+---
+
+{/* id="skills" = the target for the nav's Skills link; pt-32 clears the fixed nav */}
+<section id="skills" class="relative overflow-hidden pt-32">
+  <div class="relative z-10 container mx-auto px-6">
+    {/* section header: centered, same headline size and copy width as the hero */}
+    <div class="mx-auto mb-16 text-center">
+      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">
+        Skills
+      </span>
+      <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+        From pixels{" "}
+        <span class="font-serif font-normal text-primary italic">
+          to P&amp;L.
+        </span>
+      </h2>
+      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+        A decade of animation, a growing production foundation, marketing
+        technologies, ad operations and the business and design tools I use to
+        ship real work.
+      </p>
+    </div>
+
+    {/* category tabs; aria-pressed tells screen readers which one is active */}
+    <div class="mb-12 flex flex-wrap justify-center gap-4">
+      {categories.map((category) => {
+        const isActive = category === defaultCategory;
+        return (
+          <button
+            type="button"
+            class:list={[
+              "skill-tab rounded-full px-5 py-2 text-base capitalize transition-colors duration-300",
+              isActive ? activeTab : inactiveTab,
+            ]}
+            data-category={category}
+            aria-pressed={isActive ? "true" : "false"}
+          >
+            {category}
+          </button>
+        );
+      })}
+    </div>
+
+    {/* skill cards: 1 per row on phones, 2 from sm, 3 from lg */}
+    <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {skills.map((skill) => (
+        <li
+          class="skill-card glass animation-delay-300 animate-fade-in rounded-lg border border-primary/30 p-6 transition-all"
+          data-category={skill.category}
+          hidden={skill.category !== defaultCategory}
+        >
+          <div class="mb-4 text-left">
+            <h3 class="text-lg font-semibold">{skill.name}</h3>
+          </div>
+          {/* bar: the track is the full width; the fill width is the skill level */}
+          <div
+            class="h-2 w-full overflow-hidden rounded-full bg-background/50"
+            aria-hidden="true"
+          >
+            <div
+              class="h-2 rounded-full bg-primary"
+              style={`width: ${skill.level}%`}
+            ></div>
+          </div>
+          <div class="mt-1 text-right">
+            <span
+              class:list={[
+                "text-sm",
+                skill.level >= 85
+                  ? "font-semibold text-primary"
+                  : "text-muted-foreground",
+              ]}
+            >
+              {skill.level}%
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // tab classes, kept in sync with activeTab / inactiveTab in the frontmatter above
+  const activeTab = ["bg-primary", "text-primary-foreground"];
+  const inactiveTab = [
+    "bg-secondary/70",
+    "text-foreground",
+    "hover:bg-secondary",
+  ];
+
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".skill-tab");
+  const cards = document.querySelectorAll<HTMLLIElement>(".skill-card");
+
+  const showCategory = (category: string) => {
+    // style the tabs
+    tabs.forEach((tab) => {
+      const isActive = tab.dataset.category === category;
+      tab.classList.remove(...(isActive ? inactiveTab : activeTab));
+      tab.classList.add(...(isActive ? activeTab : inactiveTab));
+      tab.setAttribute("aria-pressed", String(isActive));
+    });
+    // show only this category's cards; un-hiding them replays the fade-in, like React's re-render
+    cards.forEach((card) => {
+      card.hidden = card.dataset.category !== category;
+    });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () =>
+      showCategory(tab.dataset.category as string),
+    );
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+// import components
+import BaseHead from "@/layouts/BaseHead.astro"; // import BaseHead for HTML
+import Nav from "@/layouts/Nav.astro"; // import navbar
+import Footer from "@/layouts/Footer.astro"; // import footer component
+import ScrollProgress from "@/components/ScrollProgress.astro"; // scroll progress bar
+
+// import css
+import "@/styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <BaseHead {...Astro.props} />
+  <body>
+    <ScrollProgress />
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

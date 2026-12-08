@@ -1,0 +1,78 @@
+---
+// Single blog post page, styled to match the rest of the site:
+// centered section-style header, rounded cover image, body text in the site's
+// colors (styled by .blog-content in global.css), and two buttons at the bottom.
+
+// layout
+import Layout from "@/layouts/Layout.astro";
+
+// types
+import type { GetStaticPaths } from "astro";
+
+// components
+import Link from "@/components/ui/Link.astro";
+import { Image } from "astro:assets";
+
+// helpers
+import { getCollection } from "astro:content";
+import { render } from "astro:content";
+import { withBase } from "@/lib/url";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("blog", ({ data }) => !data.isDraft);
+  return posts.map((post) => ({
+    params: {
+      page: post.data.slug,
+    },
+    props: {
+      post,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+
+const { Content } = await render(post);
+
+const { title, description, pubDate, image, author } = post.data;
+---
+
+<Layout title={title} description={description}>
+  <article class="pt-16">
+    {/* header: date as the eyebrow, then the title and description (same pattern as the home sections) */}
+    <header class="container mx-auto mb-12 px-6 text-center">
+      <time
+        datetime={pubDate.toISOString()}
+        class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase"
+      >
+        {pubDate.toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
+      </time>
+      {/* smaller than section-title: post titles run long, so 36px / 48px keeps them to 2-3 lines */}
+      <h1 class="animation-delay-100 mx-auto mt-4 mb-4 max-w-4xl animate-fade-in text-4xl leading-tight font-bold text-balance text-secondary-foreground md:text-5xl">
+        {title}
+      </h1>
+      {author && <p class="animation-delay-100 mx-auto mb-6 animate-fade-in text-sm text-muted-foreground">by {author}</p>}
+      <p class="section-copy animation-delay-200 animate-fade-in text-lg text-muted-foreground">{description}</p>
+    </header>
+
+    {/* cover image: full width of the page; up to 600px tall, or half the screen height on short screens */}
+    <Image
+      src={image}
+      alt=""
+      widths={[800, 1280, 1920, 2560]}
+      sizes="100vw"
+      class="animation-delay-300 mb-16 h-[min(600px,50vh)] w-full animate-fade-in object-cover"
+    />
+
+    {/* post body (markdown): styled by .blog-content in global.css; px-6 keeps it off the edges on phones */}
+    <div class="blog-content px-6">
+      <Content />
+    </div>
+
+    {/* bottom buttons: back to all posts (dark gray), back home (light gray) */}
+    <nav class="mt-16 flex flex-wrap justify-center gap-4 px-6" aria-label="Post navigation">
+      <Link href={withBase("blog")} variant="neutral-dark">Back to Writings</Link>
+      <Link href={withBase("")} variant="neutral">Back to Home</Link>
+    </nav>
+  </article>
+</Layout>

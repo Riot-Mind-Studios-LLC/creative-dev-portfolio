@@ -1,0 +1,175 @@
+---
+// Testimonials: ported from Modern-Portfolio/src/sections/Testimonials.jsx
+// React kept the active quote in useState. Here all quotes are rendered once,
+// and the script below shows one at a time (arrows, dots, wrap-around).
+
+// testimonials list
+const testimonials = [
+  {
+    quote:
+      "Adrian came with the skills of multiple developers in one — consistently impressive in his ability to communicate complex technical concepts while fully owning the development process, building solutions that not only met the demands of the industry but stood out above the rest.",
+    author: "Jimmy McGee",
+    role: "Executive Producer of Digital Production, Omnicom Production",
+  },
+  {
+    quote:
+      "Adrian is consistently dependable, delivers quality work on tight timelines, and is always collaborative with the team. His attention to detail and problem-solving abilities make him an asset to any project.",
+    author: "Nichole Cruzalegui",
+    role: "Digital Developer, Omnicom Production",
+  },
+  {
+    quote:
+      "An absolute powerhouse when it comes to HTML5 banner production — constantly impressive in his speed and attention to detail, handling complex versioning and resizing on quick turnarounds while taking feedback incredibly well.",
+    author: "Saki Hoshiko",
+    role: "Digital Project Manager / Producer, Merkley + Partners",
+  },
+  {
+    quote:
+      "Adrian consistently delivered banner campaigns ahead of schedule with outstanding attention to detail, working across bilingual campaigns in both French and English with equal speed and precision.",
+    author: "Frank Cagnetto",
+    role: "Senior Project Manager, Omnicom Production",
+  },
+  {
+    quote:
+      "Over several years across two jobs, Adrian has grown tremendously as both a developer and a team member — a motivated self-learner who is always willing to put in the work to deliver on schedule.",
+    author: "Simon Abrams",
+    role: "Creative Developer, Droga5",
+  },
+  {
+    quote:
+      "Adrian has a great eye for snappy, short-form storytelling in banner form, and his determination and work ethic coupled with diverse experience bring a fresh perspective to every project.",
+    author: "Erik Hofman-Bang",
+    role: "Co-Founder, Bannerboy Corporation",
+  },
+];
+
+// dot classes from React: active = wide teal pill, inactive = small gray dot
+const activeDot = ["w-8", "bg-primary"];
+const inactiveDot = ["bg-muted-foreground/30", "hover:bg-muted-foreground/50"];
+
+// lucide's default stroke settings (same as the React icons)
+const iconAttrs = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "2",
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "aria-hidden": "true",
+} as const;
+---
+
+{/* id="testimonials" = the target for the nav's Testimonials link; pt-32 clears the fixed nav */}
+<section id="testimonials" class="relative overflow-hidden pt-32">
+  {/* large soft teal glow behind the card (decorative) */}
+  <div class="absolute top-1/2 left-1/2 size-200 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative z-10 container mx-auto px-6">
+    {/* section header: centered, same headline size and copy width as the hero */}
+    <div class="mx-auto mb-16 text-center">
+      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">From the team</span>
+      <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+        Kind words from <span class="font-serif font-normal text-primary italic">amazing people.</span>
+      </h2>
+      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+        These recommendations come from the people who worked alongside me directly — managers, producers, and
+        fellow developers who saw the work up close across multiple agencies and campaigns. Their words reflect
+        what it's actually like to have me on a team.
+      </p>
+    </div>
+
+    {/* carousel */}
+    <div class="mx-auto max-w-4xl">
+      <div class="relative">
+        {/* card; aria-live announces the new quote to screen readers when it changes */}
+        <div class="glass animation-delay-200 animate-fade-in rounded-3xl p-8 md:p-12" aria-live="polite">
+          {/* quote badge, overlapping the card's top edge */}
+          <div class="absolute -top-4 left-8 flex size-12 items-center justify-center rounded-full bg-primary">
+            <svg class="size-6 text-primary-foreground" {...iconAttrs}>
+              <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+              <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+            </svg>
+          </div>
+
+          {/* one figure per testimonial; only the first is visible on load */}
+          {testimonials.map((item, idx) => (
+            <figure class="testimonial" hidden={idx !== 0}>
+              <blockquote class="mb-8 pt-4 text-xl leading-relaxed font-medium md:text-2xl">"{item.quote}"</blockquote>
+              <figcaption class="flex items-center gap-4">
+                <div>
+                  <div class="text-base font-semibold">{item.author}</div>
+                  <div class="text-sm text-muted-foreground">{item.role}</div>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {/* navigation: previous arrow, dots, next arrow */}
+        <div class="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="testimonial-prev"
+            class="glass rounded-full p-3 transition-all hover:bg-primary/10 hover:text-primary"
+            aria-label="Previous testimonial"
+          >
+            <svg class="size-6" {...iconAttrs}><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+
+          <div class="flex gap-2">
+            {testimonials.map((item, idx) => (
+              <button
+                type="button"
+                class:list={["testimonial-dot h-2 w-2 rounded-full transition-all duration-300", idx === 0 ? activeDot : inactiveDot]}
+                aria-label={`Show testimonial from ${item.author}`}
+                aria-current={idx === 0 ? "true" : undefined}
+              ></button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            id="testimonial-next"
+            class="glass rounded-full p-3 transition-all hover:bg-primary/10 hover:text-primary"
+            aria-label="Next testimonial"
+          >
+            <svg class="size-6" {...iconAttrs}><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // dot classes, kept in sync with activeDot / inactiveDot in the frontmatter above
+  const activeDot = ["w-8", "bg-primary"];
+  const inactiveDot = ["bg-muted-foreground/30", "hover:bg-muted-foreground/50"];
+
+  const slides = document.querySelectorAll<HTMLElement>(".testimonial");
+  const dots = document.querySelectorAll<HTMLButtonElement>(".testimonial-dot");
+  const prevButton = document.getElementById("testimonial-prev") as HTMLButtonElement;
+  const nextButton = document.getElementById("testimonial-next") as HTMLButtonElement;
+
+  let activeIdx = 0; // React: useState(0)
+
+  const show = (idx: number) => {
+    activeIdx = idx;
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== idx;
+    });
+    dots.forEach((dot, i) => {
+      const isActive = i === idx;
+      dot.classList.remove(...(isActive ? inactiveDot : activeDot));
+      dot.classList.add(...(isActive ? activeDot : inactiveDot));
+      if (isActive) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+
+  // wrap around at both ends, same math as React's next() / previous()
+  nextButton.addEventListener("click", () => show((activeIdx + 1) % slides.length));
+  prevButton.addEventListener("click", () => show((activeIdx - 1 + slides.length) % slides.length));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+</script>

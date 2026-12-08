@@ -1,0 +1,176 @@
+---
+// Experience: ported from Modern-Portfolio/src/sections/Experience.jsx
+// Timeline of roles (alternating sides on md+), then a scrolling row of brands.
+
+import TechIcons from "@/components/TechIcons.astro";
+import type { TechKey } from "@/data/tech";
+
+// experiences list: newest first
+// current: true = the timeline dot pulses
+// tech    = logo row (keys from src/data/tech.ts)
+// methods = text row, for anything without a logo
+type Experience = {
+  period: string;
+  role: string;
+  institution: string;
+  description: string;
+  tech: TechKey[];
+  methods: string[];
+  current: boolean;
+};
+
+const experiences: Experience[] = [
+  {
+    period: "Today",
+    role: "Dynamic Ads / React Dev / Ad Operations",
+    institution: "In progress...",
+    description:
+      "Expanding a decade of hand-coded animation work into modern front-end development. Building real applications with React, Tailwind CSS, and RESTful APIs, and programmatic DOOH and DCO ads that pull live data into dynamic creative. Applying GSAP within React via the useGSAP hook — bridging deep animation expertise with component-based, data-driven interfaces. Building into ad operations including, DPSs, SSPs,VAST and OpenRTB standards.",
+    tech: ["react", "vite", "tailwind", "git"],
+    methods: ["API", "DSP", "SSP", "Digital Out-of-Home", "Dynamic Ads"],
+    current: true,
+  },
+  {
+    period: "2024 - 2026",
+    role: "Creative Ad Banner Developer",
+    institution: "Omnicom Production",
+    description:
+      "Continued as Creative Developer following Omnicom's acquisition of Merkley + Partners, maintaining the same high-volume HTML5 production workflow for existing and new accounts. Applied my custom GreenSock framework across simultaneous campaigns, managing full production from comp to final ad-serving delivery. Role concluded with the position's elimination in May 2026.",
+    tech: ["html", "css", "javascript", "gsap", "photoshop", "illustrator", "php"],
+    methods: [],
+    current: false,
+  },
+  {
+    period: "2019 - 2024",
+    role: "Creative Ad Banner Developer",
+    institution: "Merkley + Partners",
+    description:
+      "Spent nearly five years as lead hands-on banner developer, building HTML5 ad units for major clients including Mercedes-Benz, Toyota, Converse, and T-Mobile using my custom GreenSock framework. Delivered up to 50 banner units per week across 3–4 simultaneous campaigns, building internal staging tools for client review and QA. Kept high-volume output consistent through the agency's later acquisition by Omnicom Production.",
+    tech: ["html", "css", "javascript", "gsap", "photoshop", "illustrator", "php"],
+    methods: [],
+    current: false,
+  },
+  {
+    period: "2018 - 2019",
+    role: "Rich Media Developer",
+    institution: "Bannerboy Corporation",
+    description:
+      "Worked at a specialized rich media shop focused exclusively on high-volume HTML5 banner output for multiple clients simultaneously. Refined my GreenSock framework to increase build speed without sacrificing animation quality or cross-browser reliability. Managed full production across several concurrent campaigns weekly and built internal staging tools for faster QA turnaround.",
+    tech: ["html", "css", "javascript", "gsap", "photoshop", "illustrator", "php"],
+    methods: [],
+    current: false,
+  },
+  {
+    period: "2018 - 2018",
+    role: "Creative Banner Developer",
+    institution: "Elizabeth Arden - Contract",
+    description:
+      "Short-term contract building HTML5 ad banners in-house for Elizabeth Arden's marketing team, applying my established GreenSock production process to brand-specific campaigns. Delivered animated units from comp to final file, managing QA and ad-serving compliance independently. Maintained the same production standards and delivery speed as my agency work, in a tighter brand-side environment.",
+    tech: ["html", "css", "javascript", "gsap", "photoshop", "illustrator"],
+    methods: [],
+    current: false,
+  },
+  {
+    period: "2015 - 2017",
+    role: "Rich Media Designer",
+    institution: "Droga5",
+    description:
+      "Started my career hand-coding HTML5 banner units in vanilla JavaScript, building the early version of the custom GreenSock framework I'd carry forward for a decade. Worked from creative comps to build animated, cross-browser-compliant ad units under agency deadlines, handling asset export and ad-serving packaging. Collaborated closely with creative and account teams across concurrent campaigns.",
+    tech: ["html", "css", "javascript", "gsap", "photoshop", "illustrator"],
+    methods: [],
+    current: false,
+  },
+];
+
+// brands list for the scrolling row
+const brands = [
+  "Mercedes-Benz", "White Castle", "Novartis", "Idorsia", "Captain D's", "Google",
+  "T-Mobile", "Starbucks", "Spotify", "Revlon", "Scion", "Johnsonville",
+  "Band-Aid", "Toyota", "Dexcom", "Converse", "Husqvarna", "Smart-Water",
+  "Printful", "MyCapssa", "Mini", "Chase", "Facebook", "State Farm",
+];
+---
+
+{/* id="experience" = the target for the nav's Experience link; pt-32 clears the fixed nav */}
+<section id="experience" class="relative overflow-hidden pt-32">
+  {/* soft teal glow behind the timeline (decorative) */}
+  <div class="absolute top-1/2 left-1/4 size-96 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative z-10 container mx-auto px-6">
+    {/* section header: centered, same headline size and copy width as the hero */}
+    <div class="mx-auto mb-16 text-center">
+      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Career Journey</span>
+      <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+        Steady work. <span class="font-serif font-normal text-primary italic">Real growth.</span>
+      </h2>
+      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+        10+ years developing rich-media ad banners and working in operations with major agencies and global brands,
+        backed by formal computer science and business education. Now expanding that foundation into modern
+        front-end development, with continued exposure of marketing-tech and back-end ad operations.
+      </p>
+    </div>
+
+    {/* timeline */}
+    <div class="relative">
+      {/* vertical line: left edge on phones, center from md; fades out toward the bottom */}
+      <div class="absolute top-0 bottom-0 left-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:left-1/2 md:-translate-x-1/2" aria-hidden="true"></div>
+
+      <ol class="space-y-12">
+        {experiences.map((exp, idx) => {
+          // even items sit left of the line (right-aligned), odd items sit right of it
+          const isLeft = idx % 2 === 0;
+          return (
+            <li class="relative grid animate-fade-in gap-8 md:grid-cols-2" style={`animation-delay: ${(idx + 1) * 150}ms`}>
+              {/* timeline dot; the current role gets a pulsing ring */}
+              <div class="absolute top-0 left-0 z-10 size-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-background md:left-1/2" aria-hidden="true">
+                {exp.current && <span class="absolute inset-0 animate-ping rounded-full bg-primary opacity-75"></span>}
+              </div>
+
+              {/* card */}
+              <div class:list={["min-w-0 pl-8 md:pl-0", isLeft ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16"]}>
+                <div class="glass rounded-2xl border border-primary/30 p-6 transition-all duration-500 hover:border-primary/50">
+                  <span class="text-sm font-medium text-primary">{exp.period}</span>
+                  <h3 class="mt-2 text-xl font-semibold">{exp.role}</h3>
+                  <p class="text-base text-muted-foreground">{exp.institution}</p>
+                  <p class="mt-4 text-sm text-muted-foreground">{exp.description}</p>
+                  {/* logo row (shared with the project cards), right-aligned on left-side cards */}
+                  <TechIcons tech={exp.tech} class:list={["mt-4", isLeft && "md:justify-end"]} />
+                  {/* text row: anything without a logo */}
+                  {exp.methods.length > 0 && (
+                    <ul class:list={["mt-2 flex flex-wrap gap-2", isLeft && "md:justify-end"]}>
+                      {exp.methods.map((method) => (
+                        <li class="rounded-full bg-surface px-3 py-1 text-xs text-muted-foreground">{method}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+
+    {/* scrolling brands */}
+    <div class="animation-delay-600 mt-20 animate-fade-in">
+      <p class="mx-auto mb-6 text-center text-sm text-secondary-foreground">Brands I've worked with</p>
+
+      {/*
+        the list is repeated twice inside one flex row; animate-marquee slides the row left
+        by 50% (exactly one copy) and loops, so the scroll looks endless.
+        The second copy is hidden from screen readers so brands aren't read twice.
+      */}
+      <div class="relative overflow-hidden">
+        <div class="flex w-max animate-marquee">
+          {[...brands, ...brands].map((brand, idx) => (
+            <div class="shrink-0 px-8 py-4" aria-hidden={idx >= brands.length ? "true" : undefined}>
+              <span class="text-base font-semibold text-muted-foreground/50 transition-colors hover:text-muted-foreground">
+                {brand}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

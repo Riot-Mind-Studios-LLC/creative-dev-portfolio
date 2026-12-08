@@ -1,0 +1,229 @@
+---
+// Contact: ported from Modern-Portfolio/src/sections/Contact.jsx
+// Same EmailJS service, template, and public key as the React site, so nothing
+// changes in EmailJS. The keys live in .env as PUBLIC_EMAILJS_* (Astro only exposes
+// PUBLIC_ variables to the browser; React's Vite setup used VITE_).
+// React used the @emailjs/browser package; the script below sends the same request
+// with fetch, so no extra package is needed.
+
+// lucide's default stroke settings (same as the React icons)
+const iconAttrs = {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": "2",
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "aria-hidden": "true",
+} as const;
+
+// contact info list; icon = inner shapes of the lucide icon (Mail, Phone, MapPin)
+// href: null = plain text, not a link (React linked Location to "#", which jumped to the top)
+const contactInfo = [
+  {
+    label: "Email",
+    value: "hire.adrianv@gmail.com",
+    href: "mailto:hire.adrianv@gmail.com",
+    icon: '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+  },
+  {
+    label: "Phone",
+    value: "+1 (727) 480-3173",
+    href: "tel:+17274803173",
+    icon: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+  },
+  {
+    label: "Location",
+    value: "New York, NY",
+    href: null,
+    icon: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  },
+];
+
+// shared input classes from React
+const fieldClass =
+  "w-full rounded-xl border border-border bg-surface px-4 py-3 outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary";
+---
+
+{/* id="contact" = target for "/#contact" links; py-32 = space above and below */}
+<section id="contact" class="relative overflow-hidden py-32">
+  {/* soft teal and pink glows (decorative) */}
+  <div class="absolute top-0 left-0 h-full w-full" aria-hidden="true">
+    <div class="absolute top-1/4 left-1/4 size-96 rounded-full bg-primary/5 blur-3xl"></div>
+    <div class="absolute right-1/4 bottom-1/4 size-64 rounded-full bg-highlight/5 blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 container mx-auto px-6">
+    {/* section header: centered, same headline size and copy width as the hero */}
+    <div class="mx-auto mb-16 text-center">
+      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Get In Touch</span>
+      <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+        Let's build <span class="font-serif font-normal text-primary italic">something together.</span>
+      </h2>
+      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+        Want to hire me or work with me...? I'd love to hear about it. Send me a message and let's chat about how we
+        can work together.
+      </p>
+    </div>
+
+    {/* form (left) + contact info (right); stacked below lg */}
+    <div class="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2">
+      {/* contact form */}
+      <div class="glass animation-delay-300 animate-fade-in rounded-3xl border border-primary/30 p-8">
+        <form id="contact-form" class="space-y-6 text-base">
+          <div>
+            <label for="contact-name" class="mb-2 block text-sm font-medium">Name</label>
+            <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="your name..." class={fieldClass} />
+          </div>
+
+          <div>
+            <label for="contact-email" class="mb-2 block text-sm font-medium">Email</label>
+            {/* type="email" = the browser checks the format before sending */}
+            <input id="contact-email" name="email" type="email" required autocomplete="email" placeholder="your@email.com" class={fieldClass} />
+          </div>
+
+          <div>
+            <label for="contact-message" class="mb-2 block text-sm font-medium">Message</label>
+            <textarea id="contact-message" name="message" rows="5" required placeholder="your message..." class:list={[fieldClass, "resize-none"]}></textarea>
+          </div>
+
+          {/* submit: same look as the site's primary Link (React's Button, size lg) */}
+          <button type="submit" class="link primary link-lg w-full disabled:cursor-not-allowed disabled:opacity-70">
+            <span class="link-label">
+              <span class="send-label">Send Message</span>
+              <svg class="send-icon size-5" {...iconAttrs}>
+                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                <path d="m21.854 2.147-10.94 10.939" />
+              </svg>
+            </span>
+          </button>
+
+          {/* status messages; role="status" reads the result aloud to screen readers */}
+          <div role="status">
+            <div id="contact-success" class="flex items-center gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4 text-green-700" hidden>
+              <svg class="size-5 shrink-0" {...iconAttrs}><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>
+              <p class="text-sm">Message sent successfully! I'll get back to you soon.</p>
+            </div>
+            <div id="contact-error" class="flex items-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 p-4 text-red-700" hidden>
+              <svg class="size-5 shrink-0" {...iconAttrs}><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>
+              <p id="contact-error-text" class="text-sm"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      {/* contact info + availability */}
+      <div class="animation-delay-400 animate-fade-in space-y-6">
+        <div class="glass rounded-3xl p-8">
+          <h3 class="mb-6 text-xl font-semibold">Contact Information</h3>
+          <ul class="space-y-4">
+            {contactInfo.map((item) => {
+              const Tag = item.href ? "a" : "div";
+              return (
+                <li>
+                  <Tag
+                    href={item.href ?? undefined}
+                    class:list={["group flex items-center gap-4 rounded-xl p-4", item.href && "transition-colors hover:bg-surface"]}
+                  >
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                      <svg class="size-5 text-primary" {...iconAttrs} set:html={item.icon} />
+                    </div>
+                    <div>
+                      <div class="text-sm text-muted-foreground">{item.label}</div>
+                      <div class="text-base font-medium">{item.value}</div>
+                    </div>
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div class="glass rounded-3xl border border-primary/30 p-8">
+          <div class="mb-4 flex items-center gap-3">
+            <span class="size-3 animate-pulse rounded-full bg-green-500" aria-hidden="true"></span>
+            <span class="text-base font-medium">Currently Available</span>
+          </div>
+          <p class="text-sm text-muted-foreground">
+            I'm currently open to new opportunities and exciting projects. Whether you need a full-time developer or
+            need to fill a long-term contract, let's talk!
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // EmailJS keys from .env (PUBLIC_ = readable in the browser; Astro fills these in at build time)
+  const serviceId = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
+
+  const form = document.getElementById("contact-form") as HTMLFormElement;
+  const button = form.querySelector("button[type=submit]") as HTMLButtonElement;
+  const sendLabel = form.querySelector(".send-label") as HTMLSpanElement;
+  const sendIcon = form.querySelector(".send-icon") as SVGElement;
+  const success = document.getElementById("contact-success") as HTMLDivElement;
+  const error = document.getElementById("contact-error") as HTMLDivElement;
+  const errorText = document.getElementById("contact-error-text") as HTMLParagraphElement;
+
+  const fallbackError = "Failed to send message. Please try again later or use a different contact method.";
+
+  // React: isLoading state
+  const setLoading = (loading: boolean) => {
+    button.disabled = loading;
+    sendLabel.textContent = loading ? "Sending..." : "Send Message";
+    sendIcon.classList.toggle("hidden", loading);
+  };
+
+  // React: submitStatus state
+  const showStatus = (type: "success" | "error" | null, message = "") => {
+    success.hidden = type !== "success";
+    error.hidden = type !== "error";
+    errorText.textContent = message;
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // stop the page from reloading
+    setLoading(true);
+    showStatus(null);
+
+    try {
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("EmailJS configuration is missing. Please check your environment variables.");
+      }
+
+      const data = new FormData(form);
+
+      // same request the @emailjs/browser package sends
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: serviceId,
+          template_id: templateId,
+          user_id: publicKey,
+          // the template variables, same names as React: name, email, message
+          template_params: {
+            name: data.get("name"),
+            email: data.get("email"),
+            message: data.get("message"),
+          },
+        }),
+      });
+
+      // EmailJS answers 200 "OK" on success; anything else carries an error message as text
+      if (!response.ok) throw new Error((await response.text()) || fallbackError);
+
+      showStatus("success");
+      form.reset(); // clear the fields
+    } catch (err) {
+      // a network failure (offline, blocked) shows up as a TypeError; give the friendly message instead
+      showStatus("error", err instanceof TypeError ? fallbackError : (err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>

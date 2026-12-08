@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface LinkProps extends HTMLAttributes<"a"> {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost" | "icon" | "neutral" | "neutral-dark"; // neutral = gray buttons
+  size?: "sm" | "default" | "lg"; // matches the React Button sizes
+}
+
+// className = any extra classes passed in (for example Tailwind's w-full)
+const { href, variant = "primary", size = "default", class: className, ...rest } = Astro.props as LinkProps;
+---
+
+<a href={href} class:list={["link", variant, size !== "default" && `link-${size}`, className]} {...rest}>
+  <span class="link-label"><slot /></span>
+  {/* secondary only: the teal line that runs around the edge on hover (from React's AnimatedBorderButton).
+      It comes after the label so the label sets the text baseline. */}
+  {variant === "secondary" && (
+    <svg class="link-border" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M 30,1 A 29,29 0 0 0 1,30 L 1,30 A 29,29 0 0 0 30,59 L 170,59 A 29,29 0 0 0 199,30 L 199,30 A 29,29 0 0 0 170,1 Z"
+        fill="none"
+        stroke="var(--color-primary)"
+        stroke-width="2"
+        stroke-dasharray="400 550"
+        stroke-dashoffset="400"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )}
+</a>

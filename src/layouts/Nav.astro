@@ -1,0 +1,130 @@
+---
+// Nav: ported from Modern-Portfolio/src/layout/Navbar.jsx
+// Layout: "AV." logo left, links in a frosted pill center, Contact Me right.
+// Pinned to the top; turns frosted after 50px of scroll; hamburger menu on phones.
+
+// imports
+import Link from "@/components/ui/Link.astro";
+import { withBase } from "@/lib/url"; // adds the /creative-dev-portfolio/ base path to site links
+
+// nav links, in React's order (Writings takes Case Studies' spot)
+// "/#about" (not "#about") so section links also work from /projects and /blog:
+// on the home page it just scrolls; on other pages it goes home, then to the section
+const navLinks = [
+  { href: withBase("/#about"), label: "About" },
+  { href: withBase("/#skills"), label: "Skills" },
+  { href: withBase("/projects"), label: "Projects" },
+  { href: withBase("/blog"), label: "Writings" },
+  { href: withBase("/#experience"), label: "Experience" },
+  { href: withBase("/#testimonials"), label: "Testimonials" },
+];
+
+// Contact Me scrolls to the contact form on the home page (works from any page, like the section links)
+const contactHref = withBase("/#contact");
+---
+
+{/*
+  fixed + z-50 = pinned to the top, under the scroll progress bar (z-60)
+  starts transparent with py-5; the script swaps in glass-strong + py-3 after scrolling
+*/}
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-transparent py-5 transition-all duration-500">
+  <nav class="container mx-auto flex items-center justify-between px-6" aria-label="Main">
+    {/* logo: back to the top of the home page; aria-label = screen readers say "Home", not "A V" */}
+    <a href={withBase("/")} aria-label="Home" class="text-xl font-bold tracking-tight hover:text-primary">
+      AV<span class="text-primary">.</span>
+    </a>
+
+    {/* desktop nav: links inside a frosted pill */}
+    <div class="hidden items-center gap-1 md:flex">
+      <ul class="glass flex items-center gap-1 rounded-full px-2 py-1">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block rounded-full px-2 py-2 text-sm whitespace-nowrap text-muted-foreground hover:bg-secondary hover:text-foreground lg:px-4"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {/* call to action: scrolls to the contact form */}
+    <div class="hidden md:block">
+      <Link href={contactHref} size="sm">Contact Me</Link>
+    </div>
+
+    {/* hamburger (phones only); aria-expanded tells screen readers if the menu is open */}
+    <button
+      id="menu-toggle"
+      type="button"
+      class="p-2 text-foreground md:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      {/* menu icon (lucide "Menu", same as React) */}
+      <svg class="menu-open size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" />
+      </svg>
+      {/* close icon (lucide "X"), hidden until the menu opens */}
+      <svg class="menu-close hidden size-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  {/* mobile nav: the hidden attribute keeps it closed until the button opens it */}
+  <div id="mobile-menu" class="glass-strong animate-fade-in md:hidden" hidden>
+    <ul class="container mx-auto flex flex-col gap-4 px-6 py-6">
+      {navLinks.map((link) => (
+        <li>
+          <a href={link.href} class="block py-2 text-lg text-muted-foreground hover:text-foreground">
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <Link href={contactHref} class="w-full">Contact Me</Link>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById("site-header") as HTMLElement;
+  const toggle = document.getElementById("menu-toggle") as HTMLButtonElement;
+  const menu = document.getElementById("mobile-menu") as HTMLDivElement;
+
+  // frosted header after 50px of scroll (React: isScrolled state)
+  const updateHeader = () => {
+    const scrolled = window.scrollY > 50;
+    header.classList.toggle("glass-strong", scrolled);
+    header.classList.toggle("py-3", scrolled);
+    header.classList.toggle("bg-transparent", !scrolled);
+    header.classList.toggle("py-5", !scrolled);
+  };
+
+  updateHeader(); // correct state if the page loads partway down
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  // open/close the mobile menu (React: isMobileMenuOpen state)
+  const setMenu = (open: boolean) => {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    toggle.querySelector(".menu-open")?.classList.toggle("hidden", open);
+    toggle.querySelector(".menu-close")?.classList.toggle("hidden", !open);
+  };
+
+  toggle.addEventListener("click", () => setMenu(menu.hidden));
+
+  // close the menu after a link is tapped, or when Escape is pressed
+  menu.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) setMenu(false);
+  });
+</script>

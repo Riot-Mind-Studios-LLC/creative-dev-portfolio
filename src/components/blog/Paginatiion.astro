@@ -1,0 +1,24 @@
+---
+import Link from "../ui/Link.astro";
+
+type Props = {
+  prev?: string;
+  next?: string;
+};
+
+const { prev, next } = Astro.props;
+---
+
+{/* gray buttons: Prev light, Next dark (see .link.neutral in global.css) */}
+<div class="pagination">
+  {prev && (
+    <Link href={prev} variant="neutral">
+      Prev
+    </Link>
+  )}
+  {next && (
+    <Link href={next} variant="neutral-dark">
+      Next
+    </Link>
+  )}
+</div>

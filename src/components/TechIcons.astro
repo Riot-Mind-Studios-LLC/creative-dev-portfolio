@@ -1,0 +1,34 @@
+---
+// TechIcons: a row of round logo badges, one per tool (keys from src/data/tech.ts).
+// Shared by the project cards and the Experience timeline.
+// Each badge has a hover tooltip (title) and a screen-reader name (sr-only).
+// Icons are react-icons components; with no client: directive, Astro renders them
+// to plain SVG at build time and ships no React code for them.
+
+import { tech as techList, type TechKey } from "@/data/tech";
+
+type Props = {
+  tech: TechKey[];
+  class?: string; // extra classes for the row (for example md:justify-end)
+};
+
+const { tech, class: className } = Astro.props;
+---
+
+{tech.length > 0 && (
+  <ul class:list={["flex flex-wrap gap-2", className]} aria-label="Built with">
+    {tech.map((key) => {
+      const { label, icon: Icon } = techList[key];
+      return (
+        <li
+          title={label}
+          class="flex size-8.5 items-center justify-center rounded-full bg-surface text-muted-foreground transition-all duration-300 hover:text-primary"
+        >
+          {/* badge 34px, logo 17px; no border */}
+          <Icon className="size-4.25" aria-hidden="true" />
+          <span class="sr-only">{label}</span>
+        </li>
+      );
+    })}
+  </ul>
+)}

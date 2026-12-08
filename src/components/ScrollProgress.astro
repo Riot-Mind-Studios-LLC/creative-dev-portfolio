@@ -1,0 +1,47 @@
+---
+// ScrollProgress: teal bar across the top of the screen that fills as you scroll.
+// Ported from Modern-Portfolio/src/components/ScrollProgress.jsx.
+// No React needed here: Astro renders the div as plain HTML, and the script tag
+// below runs once in the browser, so no framework code is shipped for it.
+---
+
+{/*
+  fixed = stays at the top of the screen
+  z-60 = sits above a navbar that uses z-50 (same as React)
+  origin-left = the bar grows from the left edge
+  the inline style starts the bar empty until the script runs
+  (not Tailwind's scale-x-0: v4 uses the CSS scale property, which would
+  multiply the script's scaleX() by 0 and keep the bar empty forever)
+*/}
+<div
+  id="scroll-progress"
+  aria-hidden="true"
+  class="fixed top-0 left-0 z-60 h-1 w-full origin-left bg-primary"
+  style="transform: scaleX(0)"
+>
+</div>
+
+<script>
+  // a direct handle on the bar (the React version used useRef for this)
+  const bar = document.getElementById("scroll-progress") as HTMLDivElement;
+
+  const updateProgress = () => {
+    // scrollable distance = full page height minus the height of the visible window
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+
+    // progress = how far down the page you are, from 0 to 1
+    // the check prevents dividing by 0 on a page too short to scroll
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+
+    // scaleX stretches the bar: 0 = empty, 1 = full width
+    bar.style.transform = `scaleX(${progress})`;
+  };
+
+  // set the correct width on load, in case the page opens partway down
+  updateProgress();
+
+  // update when the user scrolls or the window size changes
+  // no cleanup needed: unlike a React component, this never unmounts
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+</script>
