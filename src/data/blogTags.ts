@@ -14,6 +14,7 @@ export const blogTags = [
   { name: "React", slug: "react" },
   { name: "Astro", slug: "astro" },
   { name: "Career", slug: "career" },
+  { name: "Education", slug: "education" }, // school and training: URI certificate, Full Sail degrees
   { name: "AI", slug: "ai" },
   { name: "Workflow", slug: "workflow" },
 ] as const;
