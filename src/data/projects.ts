@@ -2,6 +2,7 @@
 // Add, remove, or edit projects here; the home page and /projects page both read this file.
 //   projects  = regular projects (image + link). The home page shows 3 of these at random.
 //   miniApps  = React mini-apps that run live on the card. /projects page only.
+//   banners   = live 300x250 banners in a row above the home page projects. Home page only.
 
 import type { ImageMetadata } from "astro";
 import { withBase } from "@/lib/url";
@@ -144,5 +145,39 @@ export const miniApps: MiniApp[] = [
     demo: "QuotesApp",
     tech: ["react", "vite", "claude"],
     methods: ["Mini-App", "API"],
+  },
+];
+
+// Live banners: each one runs from its folder in public/apps/banner-projects/banners/.
+// Home page only, in a row of 3 above the random projects. Every banner here must be 300x250.
+export type Banner = {
+  title: string;
+  description: string;
+  brand: string; // shown as the brand tag
+  src: string; // the banner's index.html
+  tech: TechKey[];
+};
+
+export const banners: Banner[] = [
+  {
+    title: "Mercedes-Benz Cinderella",
+    description: "Animated 300×250 HTML5 banner (2021), built on my machine.js GSAP framework.",
+    brand: "Mercedes-Benz",
+    src: withBase("apps/banner-projects/banners/project-01/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "Converse True Story",
+    description: "Animated 300×250 HTML5 banner (2019), built on the Bannerboy framework.",
+    brand: "Converse",
+    src: withBase("apps/banner-projects/banners/project-04/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "Captain D's Cajun Catfish",
+    description: "Animated 300×250 HTML5 banner (2023), built on my machine.js GSAP framework.",
+    brand: "Captain D's",
+    src: withBase("apps/banner-projects/banners/project-03/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
   },
 ];

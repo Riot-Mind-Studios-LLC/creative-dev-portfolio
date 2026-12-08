@@ -3,10 +3,12 @@
 //   <Projects />      home page: 3 projects, picked at random on every visit
 //   <Projects all />  /projects page: every project, header as the page's h1
 // Mini-apps are not here; they render on the /projects page only.
+// Home page only: a row of 3 live banners (BannerCard) above the projects.
 
 import ProjectCard from "@/components/ProjectCard.astro";
+import BannerCard from "@/components/BannerCard.astro";
 import Link from "@/components/ui/Link.astro";
-import { projects } from "@/data/projects";
+import { projects, banners } from "@/data/projects";
 import { withBase } from "@/lib/url";
 
 type Props = {
@@ -51,6 +53,25 @@ const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
         includes stand alone React apps and an html5 ad validator platform.
       </p>
     </div>
+
+    {!all && (
+      /* live banners: same grid as the project cards below, so the cards line up at every width */
+      <ul class="mb-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3" aria-label="Live banners">
+        {banners.map((banner, idx) => (
+          <li>
+            <BannerCard
+              class="h-full"
+              title={banner.title}
+              description={banner.description}
+              brand={banner.brand}
+              src={banner.src}
+              tech={banner.tech}
+              delay={(idx + 1) * 100}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
 
     {/*
       cards: React's 2-column grid; the home page goes 3 across on large screens to fit its 3 cards.

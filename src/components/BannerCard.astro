@@ -1,0 +1,118 @@
+---
+// BannerCard: one live 300x250 HTML5 banner in a card that matches ProjectCard.
+// Used on the home page, in a row of 3 above the random projects (data in src/data/projects.ts).
+// The banner runs inside an iframe so its scripts and styles can't touch the site.
+// It starts playing when it scrolls into view (script below), and the Replay button restarts it.
+
+import TechIcons from "@/components/TechIcons.astro";
+import type { TechKey } from "@/data/tech";
+
+type Props = {
+  title: string;
+  description: string;
+  brand: string; // shown as a text tag under the logos
+  src: string; // banner's index.html, already run through withBase()
+  tech: TechKey[];
+  delay?: number; // fade-in delay in ms, same stagger as the project cards
+  class?: string;
+};
+
+const { title, description, brand, src, tech, delay = 0, class: className } = Astro.props;
+
+// lucide RotateCcw (replay arrow)
+const replayPaths = '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>';
+---
+
+<article
+  class:list={["group glass animate-fade-in overflow-hidden rounded-2xl", className]}
+  style={`animation-delay: ${delay}ms`}
+>
+  {/* banner stage: fixed height (250px banner + 20px above and below), banner centered at its real size.
+       The narrowest card is 304px (3 across on a 1024px screen), so the 300px banner always fits unscaled. */}
+  <div class="flex h-[290px] items-center justify-center bg-surface">
+    {/* data-src, not src: the script sets src when the card scrolls into view,
+         so the animation plays while someone is looking at it */}
+    <iframe
+      data-banner
+      data-src={src}
+      width="300"
+      height="250"
+      scrolling="no"
+      title={`${brand} 300×250 animated banner`}
+      class="block border-0 bg-white"
+    ></iframe>
+  </div>
+
+  {/* card body: same spacing and type as ProjectCard */}
+  <div class="space-y-4 p-6">
+    <div class="flex items-start justify-between gap-4">
+      <h3 class="text-xl font-semibold transition-colors group-hover:text-primary">{title}</h3>
+      {/* replay: reloads the iframe, which restarts the banner from frame one.
+           Sits here, not on the banner, so it never covers the banner's art or CTA. */}
+      <button
+        type="button"
+        data-replay
+        aria-label={`Replay the ${brand} banner`}
+        title="Replay"
+        class="shrink-0 rounded-full bg-surface p-2 text-muted-foreground transition-all hover:bg-primary hover:text-primary-foreground"
+      >
+        <svg
+          class="size-4"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          set:html={replayPaths}
+        />
+      </button>
+    </div>
+    <p class="text-sm text-muted-foreground">{description}</p>
+
+    <div class="space-y-3">
+      <TechIcons tech={tech} />
+      {/* brand tag: same pill style as the project cards' method tags */}
+      <ul class="flex flex-wrap gap-2" aria-label="Brand">
+        <li class="rounded-full border border-border/50 bg-surface px-4 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary">
+          {brand}
+        </li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<script>
+  // Astro bundles this once, even with 3 cards on the page.
+  const frames = document.querySelectorAll<HTMLIFrameElement>("iframe[data-banner]");
+
+  // load = point the iframe at the banner; setting src again reloads it (that's the replay)
+  const load = (frame: HTMLIFrameElement) => {
+    if (frame.dataset.src) frame.src = frame.dataset.src;
+  };
+
+  // play each banner the first time at least half of it is on screen, then stop watching it
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        load(entry.target as HTMLIFrameElement);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.5 },
+  );
+  frames.forEach((frame) => observer.observe(frame));
+
+  // replay button: finds the iframe in its own card
+  document.querySelectorAll<HTMLButtonElement>("button[data-replay]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const frame = button.closest("article")?.querySelector<HTMLIFrameElement>("iframe[data-banner]");
+      if (!frame) return;
+      observer.unobserve(frame); // replaying counts as played, so the observer won't load it again
+      load(frame);
+    });
+  });
+</script>
