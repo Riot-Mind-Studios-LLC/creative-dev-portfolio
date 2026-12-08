@@ -11,7 +11,7 @@ import type { GetStaticPaths } from "astro";
 
 // components
 import Link from "@/components/ui/Link.astro";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 
 // helpers
 import { getCollection } from "astro:content";
@@ -35,9 +35,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const { title, description, pubDate, image, author } = post.data;
+
+// share image: the cover photo resized to 1200px wide (the originals are several MB, too big for link previews)
+const shareImage = await getImage({ src: image, width: 1200, format: "jpg" });
 ---
 
-<Layout title={title} description={description}>
+<Layout title={`${title} | Adrian Velazquez`} description={description} image={shareImage.src}>
   <article class="pt-16">
     {/* header: date as the eyebrow, then the title and description (same pattern as the home sections) */}
     <header class="container mx-auto mb-12 px-6 text-center">

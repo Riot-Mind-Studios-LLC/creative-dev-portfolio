@@ -26,5 +26,8 @@
 		"esbuild@0.25.1": true,
 		"fsevents@2.3.3": true,
 		"sharp@0.33.5": true
+	},
+	"devDependencies": {
+		"gh-pages": "^6.3.0"
 	}
 }

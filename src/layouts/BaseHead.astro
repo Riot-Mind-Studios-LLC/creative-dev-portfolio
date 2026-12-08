@@ -2,8 +2,22 @@
 // import siteData
 import { baseData } from "@/data/siteData";
 import { withBase } from "@/lib/url"; // base-path helper for favicon and sitemap links
-const { title = baseData.title, description = baseData.description } =
-  Astro.props;
+// props: every page can pass its own title, description, and share image
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string; // a site path ("/og-image.png") or a built image src
+}
+const {
+  title = baseData.title,
+  description = baseData.description,
+  image = withBase(baseData.image),
+} = Astro.props;
+
+// link previews need full URLs (https://...), so join the paths to `site` from astro.config.mjs
+// replace(/\/?$/, "/") = always end with one "/" so the home page matches GitHub Pages' address
+const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site);
+const imageURL = new URL(image, Astro.site);
 ---
 
 <head>
@@ -20,4 +34,19 @@ const { title = baseData.title, description = baseData.description } =
   <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
   <meta name="description" content={description} />
   <title>{title}</title>
+  <link rel="canonical" href={canonicalURL} />
+
+  {/* Open Graph: the title, text, and image shown when the link is shared (LinkedIn, Slack, email) */}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Adrian Velazquez" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={imageURL} />
+
+  {/* X / Twitter uses its own tags; "summary_large_image" = the big preview card */}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={imageURL} />
 </head>

@@ -1,5 +1,9 @@
 export const baseData = {
-  title: "Adrian Velazquez Portfolio Site",
+  // default <title> (home page); other pages use "Page | Adrian Velazquez"
+  title: "Adrian Velazquez | Front-End & Creative Developer",
+  // meta description: keep under ~155 characters or search results cut it off
   description:
-    "Hi, I'm Adrian Velazquez — a Creative Developer from New York City that specializes in front-end development with focus on Animated Ad Banners, Digital Ad Creative and Single Page Applications. I bridge design, code, and business — building products & experiences end-to-end, not just interfaces. I also work with producers, account teams, and clients to solve ad tech problems in operations from spec through delivery.",
+    "Adrian Velazquez, New York front-end and creative developer: 10+ years of animated HTML5 banner ads, plus dynamic creative, DOOH, Astro, and React work.",
+  // share image for LinkedIn, Slack, and email link previews (1200x630, in public/)
+  image: "/og-image.png",
 };

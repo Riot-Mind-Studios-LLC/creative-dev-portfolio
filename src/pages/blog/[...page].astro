@@ -22,7 +22,10 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 ---
 
-<Layout title={`My Blog | Page ${page.currentPage}`}>
+<Layout
+  title={page.currentPage === 1 ? "Writings | Adrian Velazquez" : `Writings, Page ${page.currentPage} | Adrian Velazquez`}
+  description="Notes on banner development, ad tech, React, Astro, and the job search, by Adrian Velazquez."
+>
   <BlogHero currentPage={page.currentPage} />
   {/* tag filter: "All" is active here */}
   <BlogFilter />
