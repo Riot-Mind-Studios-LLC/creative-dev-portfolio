@@ -7,6 +7,7 @@
 // To add a tag: add it here, then use its name in a post's `tags:` line.
 
 export const blogTags = [
+  { name: "Case Study", slug: "case-study" }, // first: problem-and-fix posts, the ones hiring managers want
   { name: "Banners", slug: "banners" },
   { name: "GSAP", slug: "gsap" },
   { name: "Ad Tech", slug: "ad-tech" },

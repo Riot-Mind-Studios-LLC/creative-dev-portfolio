@@ -6,7 +6,7 @@ image: ./images/building-my-own-staging-site.jpg
 pubDate: 2026-12-07
 isDraft: false
 author: "Adrian Velazquez"
-tags: ["Banners", "Workflow"]
+tags: ["Case Study", "Banners", "Workflow"]
 ---
 
 ## Introduction

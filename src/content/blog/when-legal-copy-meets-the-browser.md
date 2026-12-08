@@ -6,7 +6,7 @@ image: ./images/when-legal-copy-meets-the-browser.jpg
 pubDate: 2026-12-07
 isDraft: false
 author: "Adrian Velazquez"
-tags: ["Banners"]
+tags: ["Case Study", "Banners"]
 ---
 
 ## Introduction
