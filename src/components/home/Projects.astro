@@ -42,22 +42,46 @@ const projectTools = [...new Set(projects.flatMap((project) => project.tech))] a
   <div class="relative z-10 container mx-auto px-6">
     {/* section header: centered, same headline size and copy width as the hero */}
     <div class="mx-auto mb-16 text-center">
-      <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">
-        Dynamic Creative Projects
-      </span>
-      <Heading class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
-        Ad-Tech{" "}
-        <span class="font-serif font-normal text-primary italic">
-          &amp; dynamic digital display.
-        </span>
-      </Heading>
-      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
-        HTML5 banner campaigns for major brands, a client-facing staging site
-        for banner review, and live API-driven modules, alongside a
-        scroll-driven launch page, a feed-driven DCO banner set, and a
-        weather-reactive digital out-of-home billboard. Selected work also
-        includes stand alone React apps and an html5 ad validator platform.
-      </p>
+      {all ? (
+        /* /projects page header: this section's own focus */
+        <>
+          <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">
+            Dynamic Creative Projects
+          </span>
+          <Heading class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+            Ad-Tech{" "}
+            <span class="font-serif font-normal text-primary italic">
+              &amp; dynamic digital display.
+            </span>
+          </Heading>
+          <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+            HTML5 banner campaigns for major brands, a client-facing staging site
+            for banner review, and live API-driven modules, alongside a
+            scroll-driven launch page, a feed-driven DCO banner set, and a
+            weather-reactive digital out-of-home billboard. Selected work also
+            includes stand alone React apps and an html5 ad validator platform.
+          </p>
+        </>
+      ) : (
+        /* home page header: a broad view of the work, since this is only a sample */
+        <>
+          <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">
+            Selected Work
+          </span>
+          <Heading class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+            Ads, tools,{" "}
+            <span class="font-serif font-normal text-primary italic">
+              &amp; applications.
+            </span>
+          </Heading>
+          <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+            A sample of my work: live HTML5 banners from brand campaigns, plus
+            ad-tech tools, dynamic and digital out-of-home ad builds, and
+            front-end apps. Each visit shows a different mix of projects, and
+            the full collection is on the Projects page.
+          </p>
+        </>
+      )}
 
       {all && (
         /* tool row, /projects page only: same logo badges as the cards, centered; hover shows each name */
