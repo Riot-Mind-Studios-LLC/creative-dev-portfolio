@@ -3,6 +3,28 @@
 // React kept the active tab in useState and re-rendered the list. Here every card is
 // rendered once as HTML, and the script below shows only the active category's cards.
 
+// imports
+import TechIcons from "@/components/TechIcons.astro";
+import type { TechKey } from "@/data/tech";
+
+// stack row: logos under the intro copy (keys from src/data/tech.ts), in this order
+const stack: TechKey[] = [
+  "html",
+  "css",
+  "sass",
+  "javascript",
+  "typescript",
+  "react",
+  "astro",
+  "vite",
+  "gsap",
+  "tailwind",
+  "shadcn",
+  "json",
+  "npm",
+  "claude",
+];
+
 // skills list: add, remove, or edit items here
 // level = 0-100 (bar width and the % label); 85+ shows the % in bold teal
 const skills = [
@@ -84,7 +106,7 @@ const inactiveTab = [
       <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
         From pixels{" "}
         <span class="font-serif font-normal text-primary italic">
-          to P&amp;L.
+          to Components.
         </span>
       </h2>
       <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
@@ -92,6 +114,12 @@ const inactiveTab = [
         technologies, ad operations and the business and design tools I use to
         ship real work.
       </p>
+
+      {/* stack row: same logo badges as the project cards, centered; hover shows each name */}
+      <TechIcons
+        tech={stack}
+        class="animation-delay-300 mx-auto mt-8 max-w-2xl animate-fade-in justify-center"
+      />
     </div>
 
     {/* category tabs; aria-pressed tells screen readers which one is active */}

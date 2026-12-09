@@ -18,9 +18,13 @@ import {
   SiHtml5,
   SiJavascript,
   SiJson,
+  SiNpm,
   SiPhp,
   SiReact,
+  SiSass,
+  SiShadcnui,
   SiTailwindcss,
+  SiTypescript,
   SiVite,
 } from "react-icons/si";
 import { TbBrandAdobeIllustrator, TbBrandAdobePhotoshop } from "react-icons/tb";
@@ -28,12 +32,16 @@ import { TbBrandAdobeIllustrator, TbBrandAdobePhotoshop } from "react-icons/tb";
 export const tech = {
   html: { label: "HTML5", icon: SiHtml5 },
   css: { label: "CSS3", icon: SiCss },
+  sass: { label: "Sass", icon: SiSass },
   javascript: { label: "JavaScript", icon: SiJavascript },
+  typescript: { label: "TypeScript", icon: SiTypescript },
   json: { label: "JSON", icon: SiJson },
   gsap: { label: "GSAP (GreenSock)", icon: SiGsap }, // current GSAP logo
   react: { label: "React / JSX", icon: SiReact }, // JSX is React's syntax, so one logo covers both
   vite: { label: "Vite", icon: SiVite },
   tailwind: { label: "Tailwind CSS", icon: SiTailwindcss },
+  shadcn: { label: "shadcn/ui", icon: SiShadcnui },
+  npm: { label: "NPM", icon: SiNpm },
   astro: { label: "Astro", icon: SiAstro },
   git: { label: "Git", icon: SiGit },
   github: { label: "GitHub", icon: SiGithub },
