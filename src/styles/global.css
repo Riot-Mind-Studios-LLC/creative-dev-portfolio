@@ -573,6 +573,17 @@
   }
 
   /* ---------- React components (ported from Modern-Portfolio) ---------- */
+  /* section-band: full-width gray background for every other home section (About, Writings,
+     Testimonials), so the page reads in alternating bands instead of one long white column.
+     The band is a light tint of the teal accent (6% primary over white). It's a different hue
+     from the cards' neutral gray, so the glass cards still stand out on it. Raise the % for a
+     stronger tint. padding-bottom matches the sections' pt-32 top padding,
+     so the content sits centered in its band. */
+  .section-band {
+    background-color: color-mix(in srgb, var(--color-primary) 6%, var(--color-background));
+    padding-bottom: 8rem;
+  }
+
   .glass {
     background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
     backdrop-filter: blur(16px);
