@@ -3,6 +3,7 @@
 //   projects  = regular projects (image + link). The home page shows 3 of these at random.
 //   miniApps  = React mini-apps that run live on the card. /projects page only.
 //   banners   = live 300x250 banners in a row above the home page projects. Home page only.
+//   adBanners = live 300x250 banners for the Ad Banners section. /projects page only.
 
 import type { ImageMetadata } from "astro";
 import { withBase } from "@/lib/url";
@@ -178,6 +179,53 @@ export const banners: Banner[] = [
     description: "Animated 300×250 HTML5 banner (2023), built on my machine.js GSAP framework.",
     brand: "Captain D's",
     src: withBase("apps/banner-projects/banners/project-03/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+];
+
+// Ad Banners section on the /projects page: each banner runs from its folder in public/banners/.
+// Every banner here must be 300x250 (it shows at real size, never scaled). Same shape as `banners`.
+export const adBanners: Banner[] = [
+  {
+    title: "Mercedes-Benz Canada Holiday Offer",
+    description: "Snowfall particles over a holiday model offer, built on my machine.js GSAP framework and its particles add-on.",
+    brand: "Mercedes-Benz",
+    src: withBase("banners/mb-300x250/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "QUVIVIQ ISI Update",
+    description: "Pharma banner with a scrolling, expandable ISI (Important Safety Information) panel, built on machine.js.",
+    brand: "Idorsia",
+    src: withBase("banners/quviviq-300x250/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "Band-Aid Pro Heal",
+    description: "Side-by-side wound comparison with an animated day counter, built on machine.js.",
+    brand: "Band-Aid",
+    src: withBase("banners/band-aid-300x250/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "White Castle Chicken Rings",
+    description: "Slot-machine jackpot sequence that lands on a price offer, built on machine.js.",
+    brand: "White Castle",
+    src: withBase("banners/wc-300x250/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "Captain D's Combos",
+    description: "Frosted-glass reveal into rotating combo plates, built on machine.js.",
+    brand: "Captain D's",
+    src: withBase("banners/captain-ds-300x250/index.html"),
+    tech: ["html", "css", "javascript", "gsap"],
+  },
+  {
+    title: "Android Travel",
+    description: "Phone and app-card sequence, hand-coded with GSAP TimelineLite.",
+    brand: "Android",
+    src: withBase("banners/android-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
 ];

@@ -1,5 +1,6 @@
 ---
-// /projects page: every project, then the React mini-apps (which never appear on the home page)
+// /projects page: every project, then live ad banners, then the component-based mini-apps
+// (the banners and mini-apps never appear on the home page)
 
 // layout
 import Layout from "@/layouts/Layout.astro";
@@ -7,6 +8,8 @@ import Layout from "@/layouts/Layout.astro";
 // components
 import ProjectsSection from "@/components/home/Projects.astro"; // named ...Section so it doesn't clash with this page's own name
 import ProjectCard from "@/components/ProjectCard.astro";
+import BannerCard from "@/components/BannerCard.astro";
+import TechIcons from "@/components/TechIcons.astro";
 import Link from "@/components/ui/Link.astro";
 
 // React mini-apps (copied unchanged from Modern-Portfolio/src/components/demos)
@@ -16,19 +19,64 @@ import WeatherApp from "@/components/demos/WeatherApp.jsx";
 import QuotesApp from "@/components/demos/QuotesApp.jsx";
 
 // data
-import { miniApps } from "@/data/projects";
+import { miniApps, adBanners } from "@/data/projects";
+import type { TechKey } from "@/data/tech";
 import { withBase } from "@/lib/url";
+
+// Ad Banner Development tool row: every tool used across the adBanners cards, no repeats,
+// in the order they first appear. Add a tool to a banner's `tech` list and it shows up here too.
+const adBannerTools = [...new Set(adBanners.flatMap((banner) => banner.tech))] as TechKey[];
+
+// Component-Based Development tool row: same idea, built from the miniApps cards
+const miniAppTools = [...new Set(miniApps.flatMap((app) => app.tech))] as TechKey[];
 ---
 
 <Layout title="Projects | Adrian Velazquez">
   {/* all regular projects, with the section header as the page title */}
   <ProjectsSection all />
 
-  {/* React Work: the mini-apps, each running live on its card */}
-  <section id="react-work" class="relative overflow-hidden pt-16">
+  {/* Ad Banners: live 300x250 banners at real size; each plays when scrolled into view (BannerCard) */}
+  <section id="ad-banners" class="relative overflow-hidden pt-16">
     <div class="relative z-10 container mx-auto px-6">
       <div class="mx-auto mb-16 text-center">
-        <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">React Work</span>
+        <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Ad Banner Development</span>
+        <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+          Live banners, <span class="font-serif font-normal text-primary italic">real campaigns.</span>
+        </h2>
+        <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+          Six 300×250 banners from brand campaigns across automotive, pharma, consumer health, food, and tech, running
+          live at their real size. Each one is hand-coded in HTML, CSS, and JavaScript and animated with GSAP, most of
+          them on machine.js, the GreenSock framework I built and use on every banner.
+        </p>
+
+        {/* tool row: same logo badges as the cards, centered; hover shows each name */}
+        <TechIcons tech={adBannerTools} class="animation-delay-300 mt-8 animate-fade-in justify-center" />
+      </div>
+
+      {/* same 2-column grid as the other sections, so every card on the page is the same width */}
+      <ul class="grid gap-8 md:grid-cols-2">
+        {adBanners.map((banner, idx) => (
+          <li>
+            <BannerCard
+              class="h-full"
+              title={banner.title}
+              description={banner.description}
+              brand={banner.brand}
+              src={banner.src}
+              tech={banner.tech}
+              delay={(idx + 1) * 100}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* Component-Based Development: the mini-apps, each running live on its card (React now, Astro later) */}
+  <section id="component-based-development" class="relative overflow-hidden pt-16">
+    <div class="relative z-10 container mx-auto px-6">
+      <div class="mx-auto mb-16 text-center">
+        <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Component-Based Development</span>
         <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
           Single page, <span class="font-serif font-normal text-primary italic">mini applications.</span>
         </h2>
@@ -36,6 +84,9 @@ import { withBase } from "@/lib/url";
           Four small React apps built with JSX and Vite, covering state management, input validation, full CRUD, and
           live data from public APIs. Each one is a focused exercise in a core React pattern.
         </p>
+
+        {/* tool row: same logo badges as the cards, centered; hover shows each name */}
+        <TechIcons tech={miniAppTools} class="animation-delay-300 mt-8 animate-fade-in justify-center" />
       </div>
 
       <ul class="grid gap-8 md:grid-cols-2">

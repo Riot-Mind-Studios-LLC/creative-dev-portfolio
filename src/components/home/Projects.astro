@@ -6,6 +6,8 @@
 // Home page only: a row of 3 live banners (BannerCard) above the projects.
 
 import ProjectCard from "@/components/ProjectCard.astro";
+import TechIcons from "@/components/TechIcons.astro";
+import type { TechKey } from "@/data/tech";
 import BannerCard from "@/components/BannerCard.astro";
 import Link from "@/components/ui/Link.astro";
 import { projects, banners } from "@/data/projects";
@@ -19,6 +21,10 @@ const { all = false } = Astro.props;
 
 const homeCount = 3; // how many projects the home page shows
 const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
+
+// tool row (/projects page only): every tool used across the project cards, no repeats,
+// in the order they first appear. Add a tool to a project's `tech` list and it shows up here too.
+const projectTools = [...new Set(projects.flatMap((project) => project.tech))] as TechKey[];
 ---
 
 {/* id="projects" = this section's anchor; pt-32 clears the fixed nav */}
@@ -40,7 +46,7 @@ const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
         Dynamic Creative Projects
       </span>
       <Heading class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
-        Animation{" "}
+        Ad-Tech{" "}
         <span class="font-serif font-normal text-primary italic">
           &amp; dynamic digital display.
         </span>
@@ -52,6 +58,11 @@ const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
         weather-reactive digital out-of-home billboard. Selected work also
         includes stand alone React apps and an html5 ad validator platform.
       </p>
+
+      {all && (
+        /* tool row, /projects page only: same logo badges as the cards, centered; hover shows each name */
+        <TechIcons tech={projectTools} class="animation-delay-300 mt-8 animate-fade-in justify-center" />
+      )}
     </div>
 
     {!all && (
