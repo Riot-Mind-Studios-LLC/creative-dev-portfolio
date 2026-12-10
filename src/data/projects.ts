@@ -149,7 +149,8 @@ export const miniApps: MiniApp[] = [
   },
 ];
 
-// Live banners: each one runs from its folder in public/apps/banner-projects/banners/.
+// Live banners: each one runs from its own folder, either in public/banners/ or in
+// public/apps/banner-projects/banners/ (the banner gallery app).
 // Home page only, in a row of 3 above the random projects. Every banner here must be 300x250.
 export type Banner = {
   title: string;
@@ -168,10 +169,10 @@ export const banners: Banner[] = [
     tech: ["html", "css", "javascript", "gsap"],
   },
   {
-    title: "Converse True Story",
-    description: "Animated 300×250 HTML5 banner (2019), built on the Bannerboy framework.",
-    brand: "Converse",
-    src: withBase("apps/banner-projects/banners/project-04/index.html"),
+    title: "Dexcom G7 Medicare",
+    description: "Animated 300×250 HTML5 banner for a Medicare audience, built on my machine.js GSAP framework.",
+    brand: "Dexcom",
+    src: withBase("banners/dexcom-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
   {

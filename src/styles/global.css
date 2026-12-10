@@ -391,6 +391,17 @@
     gap: var(--space-xs);
     padding-inline: var(--space-md); /* keeps text off the screen edges on phones */
 
+    /* off-white band that separates the hero from Selected Work: the site's surface color,
+       lightened twice (30%, then 25% more), so it's about 52% surface mixed with white.
+       Lower the 52% to lighten it further.
+       main has top spacing (margin + 5rem padding) to clear the fixed nav; the negative margin
+       pulls the band up into that space so the color starts at the very top of the page,
+       and the matching padding-top puts the hero content back where it was. */
+    background-color: color-mix(in srgb, var(--color-surface) 52%, var(--color-background));
+    margin-top: calc(-1 * (var(--space-lg) + 5rem));
+    padding-top: calc(var(--space-lg) + 5rem);
+    padding-bottom: var(--space-lg);
+
     p {
       max-width: 32ch;
       text-align: center;
@@ -573,15 +584,26 @@
   }
 
   /* ---------- React components (ported from Modern-Portfolio) ---------- */
-  /* section-band: full-width gray background for every other home section (About, Writings,
+  /* section-band: full-width background for every other home section (About, Writings,
      Testimonials), so the page reads in alternating bands instead of one long white column.
-     The band is a light tint of the teal accent (6% primary over white). It's a different hue
-     from the cards' neutral gray, so the glass cards still stand out on it. Raise the % for a
-     stronger tint. padding-bottom matches the sections' pt-32 top padding,
-     so the content sits centered in its band. */
+     White base with a faint dot grid: radial-gradient draws one 1px slate dot per 20px tile,
+     and background-size repeats the tile across the section. No image file needed.
+     Raise the 0.16 for darker dots, or change 20px to space them out.
+     padding-bottom matches the sections' pt-32 top padding, so the content sits centered. */
   .section-band {
-    background-color: color-mix(in srgb, var(--color-primary) 6%, var(--color-background));
+    background-color: var(--color-background);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-foreground) 16%, transparent) 1px,
+      transparent 1.2px
+    );
+    background-size: 20px 20px;
     padding-bottom: 8rem;
+  }
+
+  /* cards inside a band: near-solid white, so the dots don't show through the glass cards
+     (cards elsewhere keep their normal glass look) */
+  .section-band .glass {
+    background-color: color-mix(in srgb, var(--color-background) 92%, transparent);
   }
 
   .glass {
