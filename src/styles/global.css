@@ -136,8 +136,8 @@
     font-weight: var(--fw-regular);
     line-height: var(--lh-base);
     min-height: 100dvh;
-    max-width: 2000px;
-    margin-inline: auto;
+    /* no max-width here: section backgrounds (hero, dot-grid bands, footer) run edge to edge
+       on wide monitors; each section's own container keeps the content width in check */
     display: grid;
     grid-template-rows: 1fr auto;
   }
