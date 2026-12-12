@@ -7,14 +7,15 @@
 import Link from "@/components/ui/Link.astro";
 import { withBase } from "@/lib/url"; // adds the /creative-dev-portfolio/ base path to site links
 
-// nav links, in the same order as the home page sections (Projects first, right after the hero)
+// nav links: every one scrolls to its home page section, listed in the same order as the sections
+// (the full Projects and Writings pages are reached from the View All buttons in those sections)
 // "/#about" (not "#about") so section links also work from /projects and /blog:
 // on the home page it just scrolls; on other pages it goes home, then to the section
 const navLinks = [
-  { href: withBase("/projects"), label: "Projects" },
+  { href: withBase("/#projects"), label: "Projects" },
   { href: withBase("/#about"), label: "About" },
   { href: withBase("/#skills"), label: "Skills" },
-  { href: withBase("/blog"), label: "Writings" },
+  { href: withBase("/#writings"), label: "Writings" },
   { href: withBase("/#experience"), label: "Experience" },
   { href: withBase("/#testimonials"), label: "Testimonials" },
 ];
