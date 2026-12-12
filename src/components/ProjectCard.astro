@@ -19,9 +19,10 @@ type Props = {
   link?: string;
   delay?: number; // fade-in delay in ms (React staggered cards by 100ms each)
   class?: string;
+  compact?: boolean; // true = description cut to 3 lines with "..." (home page cards)
 };
 
-const { title, description, tech, methods, image, link, delay = 0, class: className, ...rest } = Astro.props;
+const { title, description, tech, methods, image, link, delay = 0, class: className, compact = false, ...rest } = Astro.props;
 
 // lucide ArrowUpRight, same icon React uses
 const arrowPaths = '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>';
@@ -81,7 +82,8 @@ const iconAttrs = {
       )}
     </div>
 
-    <p class="text-sm text-muted-foreground">{description}</p>
+    {/* line-clamp-3 = show at most 3 lines and end with "..." (compact cards only); the full text stays in the HTML */}
+    <p class:list={["text-sm text-muted-foreground", compact && "line-clamp-3"]}>{description}</p>
 
     {/* live mini-app (projects page only); scrolls inside the card like React's max-h-80 box.
          demo-app (global.css) gives it React's default text and heading sizes */}

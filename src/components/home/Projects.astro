@@ -127,6 +127,7 @@ const projectTools = [...new Set(projects.flatMap((project) => project.tech))] a
             link={project.link}
             tech={project.tech}
             methods={project.methods}
+            compact={!all}
             delay={(idx + 1) * 100}
           />
         </li>
