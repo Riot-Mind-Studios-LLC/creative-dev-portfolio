@@ -11,13 +11,14 @@ type Props = {
   title: string;
   description: string;
   brand: string; // shown as a text tag under the logos
+  industry?: string; // optional second tag next to the brand
   src: string; // banner's index.html, already run through withBase()
   tech: TechKey[];
   delay?: number; // fade-in delay in ms, same stagger as the project cards
   class?: string;
 };
 
-const { title, description, brand, src, tech, delay = 0, class: className } = Astro.props;
+const { title, description, brand, industry, src, tech, delay = 0, class: className } = Astro.props;
 
 // lucide RotateCcw (replay arrow)
 const replayPaths = '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>';
@@ -74,11 +75,13 @@ const replayPaths = '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"
 
     <div class="space-y-3">
       <TechIcons tech={tech} />
-      {/* brand tag: same pill style as the project cards' method tags */}
-      <ul class="flex flex-wrap gap-2" aria-label="Brand">
-        <li class="rounded-full border border-border/50 bg-surface px-4 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary">
-          {brand}
-        </li>
+      {/* brand tag, plus an industry tag when the banner has one: same pill style as the project cards' method tags */}
+      <ul class="flex flex-wrap gap-2" aria-label={industry ? "Brand and industry" : "Brand"}>
+        {[brand, industry].filter(Boolean).map((tag) => (
+          <li class="rounded-full border border-border/50 bg-surface px-4 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary">
+            {tag}
+          </li>
+        ))}
       </ul>
     </div>
   </div>

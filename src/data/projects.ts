@@ -156,6 +156,7 @@ export type Banner = {
   title: string;
   description: string;
   brand: string; // shown as the brand tag
+  industry?: string; // optional: shown as a second tag next to the brand
   src: string; // the banner's index.html
   tech: TechKey[];
 };
@@ -191,6 +192,7 @@ export const adBanners: Banner[] = [
     title: "Mercedes-Benz Canada Holiday Offer",
     description: "Snowfall particles over a holiday model offer, built on my machine.js GSAP framework and its particles add-on.",
     brand: "Mercedes-Benz",
+    industry: "Automotive",
     src: withBase("banners/mb-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
@@ -198,6 +200,7 @@ export const adBanners: Banner[] = [
     title: "QUVIVIQ ISI Update",
     description: "Pharma banner with a scrolling, expandable ISI (Important Safety Information) panel, built on machine.js.",
     brand: "Idorsia",
+    industry: "Pharmaceutical",
     src: withBase("banners/quviviq-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
@@ -205,6 +208,7 @@ export const adBanners: Banner[] = [
     title: "Band-Aid Pro Heal",
     description: "Side-by-side wound comparison with an animated day counter, built on machine.js.",
     brand: "Band-Aid",
+    industry: "Consumer Health",
     src: withBase("banners/band-aid-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
@@ -212,6 +216,7 @@ export const adBanners: Banner[] = [
     title: "White Castle Chicken Rings",
     description: "Slot-machine jackpot sequence that lands on a price offer, built on machine.js.",
     brand: "White Castle",
+    industry: "Food & Beverage",
     src: withBase("banners/wc-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
@@ -219,6 +224,7 @@ export const adBanners: Banner[] = [
     title: "Captain D's Combos",
     description: "Frosted-glass reveal into rotating combo plates, built on machine.js.",
     brand: "Captain D's",
+    industry: "Food & Beverage",
     src: withBase("banners/captain-ds-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
@@ -226,6 +232,7 @@ export const adBanners: Banner[] = [
     title: "Android Travel",
     description: "Phone and app-card sequence, hand-coded with GSAP TimelineLite.",
     brand: "Android",
+    industry: "Tech",
     src: withBase("banners/android-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
