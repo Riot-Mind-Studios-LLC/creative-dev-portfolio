@@ -1,6 +1,9 @@
 // Projects data, ported from Modern-Portfolio/src/sections/Projects.jsx.
 // Add, remove, or edit projects here; the home page and /projects page both read this file.
-//   projects  = regular projects (image + link). The home page shows 3 of these at random.
+//   projects           = ad-tech projects (image + link): top section of /projects.
+//   frontEndProjects   = vanilla JavaScript front-end and motion projects: Front-End Development section.
+//   frameworkProjects  = framework-built sites and apps (Astro, React): Framework Development section.
+//   The home page shows 3 at random from all three lists above.
 //   miniApps  = React mini-apps that run live on the card. /projects page only.
 //   banners   = live 300x250 banners in a row above the home page projects. Home page only.
 //   adBanners = live 300x250 banners for the Ad Banners section. /projects page only.
@@ -18,6 +21,7 @@ import project8 from "@/assets/projects/project8.png";
 import project9 from "@/assets/projects/project9.png";
 import project10 from "@/assets/projects/project10.png";
 import project11 from "@/assets/projects/project11.png";
+import project12 from "@/assets/projects/project12.jpg";
 
 // tech    = logo row (keys from src/data/tech.ts)
 // methods = text row: production and operations methods
@@ -59,15 +63,6 @@ export const projects: Project[] = [
     link: withBase("apps/campaign-qa-preflight/index.html"),
   },
   {
-    title: "Orrin Strata – Scroll-Driven Launch Page",
-    description:
-      "Product launch page for a fictional electric sports car, built in vanilla HTML, CSS, and JavaScript with GSAP. Features a pinned product reveal, horizontal card scroll with draw-in icons, count-up stats, a live color picker, and parallax, with lighter motion on phones and a reduced-motion fallback. Built as a single self-contained file with no framework, using gsap.matchMedia() to switch between a pinned sideways card scroll on laptops, a four-across row on wide screens, and stacked cards on phones. Card icons draw in with DrawSVG tied to the sideways scroll through ScrollTrigger's containerAnimation, and the car's paint color tweens live from the color picker.",
-    image: project9,
-    tech: ["html", "css", "javascript", "gsap"],
-    methods: ["ScrollTrigger", "SVG Animation"],
-    link: withBase("apps/orrin-strata.html"),
-  },
-  {
     title: "Digital Ad Banner Staging Site",
     description:
       "A custom-built, client-facing HTML5 banner staging and review platform that streamlines digital campaign production. Built in vanilla HTML, CSS, and JavaScript, it organizes animated banners by IAB size with fallback previews, live playback, source manifests, clickthrough URLs, and downloads. Color-coded badges track production status with automated versioning. Campaign details feed into a report featuring asset counts, status summaries, timelines, and banner breakdowns. Additional features include sticky navigation, HTML5 validation, design deck viewing, ad standards references, onboarding guides, and a JSON-driven manifest for fast campaign deployment.",
@@ -75,15 +70,6 @@ export const projects: Project[] = [
     tech: ["html", "css", "javascript", "claude"],
     methods: ["Rich Media", "Ad Banners"],
     link: withBase("apps/banner-staging/index.html"),
-  },
-  {
-    title: "NBA Recent Game Tracker",
-    description:
-      "NBA Recent Game Tracker is a vanilla JavaScript app that pulls live data from TheSportsDB API. It as an interactive picker: click any of the 30 NBA team badges to load that team’s most recent home game. The API returns the most recent game for the team selected, their opponent and the final scores. The header becomes a badge-vs-badge matchup, and the game card shows the date, opponent, and a win/loss-colored score. GSAP animates each load, and timed fetches, data checks, and loading and error states keep it stable.",
-    image: project7,
-    tech: ["html", "css", "javascript", "gsap"],
-    methods: ["REST API", "TheSportsDB.com"],
-    link: withBase("apps/api-list-module/index.html"),
   },
   {
     title: "Orrin Strata – DCO Banner Set",
@@ -102,6 +88,41 @@ export const projects: Project[] = [
     tech: ["html", "css", "javascript"],
     methods: ["DOOH", "Fetch API", "WeatherAPI.com"],
     link: withBase("apps/dooh-weather.html"),
+  },
+];
+
+// Front-End Development section on /projects: vanilla JavaScript and GSAP, no framework
+export const frontEndProjects: Project[] = [
+  {
+    title: "Orrin Strata – Scroll-Driven Launch Page",
+    description:
+      "Product launch page for a fictional electric sports car, built in vanilla HTML, CSS, and JavaScript with GSAP. Features a pinned product reveal, horizontal card scroll with draw-in icons, count-up stats, a live color picker, and parallax, with lighter motion on phones and a reduced-motion fallback. Built as a single self-contained file with no framework, using gsap.matchMedia() to switch between a pinned sideways card scroll on laptops, a four-across row on wide screens, and stacked cards on phones. Card icons draw in with DrawSVG tied to the sideways scroll through ScrollTrigger's containerAnimation, and the car's paint color tweens live from the color picker.",
+    image: project9,
+    tech: ["html", "css", "javascript", "gsap"],
+    methods: ["ScrollTrigger", "SVG Animation"],
+    link: withBase("apps/orrin-strata.html"),
+  },
+  {
+    title: "NBA Recent Game Tracker",
+    description:
+      "NBA Recent Game Tracker is a vanilla JavaScript app that pulls live data from TheSportsDB API. It as an interactive picker: click any of the 30 NBA team badges to load that team’s most recent home game. The API returns the most recent game for the team selected, their opponent and the final scores. The header becomes a badge-vs-badge matchup, and the game card shows the date, opponent, and a win/loss-colored score. GSAP animates each load, and timed fetches, data checks, and loading and error states keep it stable.",
+    image: project7,
+    tech: ["html", "css", "javascript", "gsap"],
+    methods: ["REST API", "TheSportsDB.com"],
+    link: withBase("apps/api-list-module/index.html"),
+  },
+];
+
+// Framework Development section on /projects: sites and apps built with Astro and React
+export const frameworkProjects: Project[] = [
+  {
+    title: "Ad Format Spec Library",
+    description:
+      "A reference site for standard digital ad formats, built with Astro 7, TypeScript, and Tailwind CSS v4. Each of the seven formats, from the 300×50 mobile banner to the 970×250 billboard, is a Markdown file in a schema-checked content collection, and Astro generates its page at build time: an IAB specs table, a real banner running at true size with replay, a to-scale wireframe showing where the format sits on a news page, a numbered QA checklist, and related formats. Category pages and filter tabs build themselves from the same data, view transitions animate between the grid and each format page, and hero images are served as AVIF and WebP.",
+    image: project12,
+    tech: ["astro", "typescript", "tailwind", "gsap", "claude"],
+    methods: ["Content Collections", "Static Site", "IAB Ad Specs", "Creative QA"],
+    link: "https://riot-mind-studios-llc.github.io/astro-ad-spec-library/", // separate site: full URL, no withBase
   },
   {
     title: "Grocery List App",

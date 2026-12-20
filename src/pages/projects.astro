@@ -1,5 +1,6 @@
 ---
-// /projects page: every project, then live ad banners, then the component-based mini-apps
+// /projects page: ad-tech projects, live ad banners, front-end projects, framework projects,
+// then the component-based mini-apps
 // (the banners and mini-apps never appear on the home page)
 
 // layout
@@ -19,13 +20,17 @@ import WeatherApp from "@/components/demos/WeatherApp.jsx";
 import QuotesApp from "@/components/demos/QuotesApp.jsx";
 
 // data
-import { miniApps, adBanners } from "@/data/projects";
+import { miniApps, adBanners, frontEndProjects, frameworkProjects } from "@/data/projects";
 import type { TechKey } from "@/data/tech";
 import { withBase } from "@/lib/url";
 
 // Ad Banner Development tool row: every tool used across the adBanners cards, no repeats,
 // in the order they first appear. Add a tool to a banner's `tech` list and it shows up here too.
 const adBannerTools = [...new Set(adBanners.flatMap((banner) => banner.tech))] as TechKey[];
+
+// Front-End Development and Framework Development tool rows: same idea, built from each section's cards
+const frontEndTools = [...new Set(frontEndProjects.flatMap((project) => project.tech))] as TechKey[];
+const frameworkTools = [...new Set(frameworkProjects.flatMap((project) => project.tech))] as TechKey[];
 
 // Component-Based Development tool row: same idea, built from the miniApps cards
 const miniAppTools = [...new Set(miniApps.flatMap((app) => app.tech))] as TechKey[];
@@ -65,6 +70,81 @@ const miniAppTools = [...new Set(miniApps.flatMap((app) => app.tech))] as TechKe
               industry={banner.industry}
               src={banner.src}
               tech={banner.tech}
+              delay={(idx + 1) * 100}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* Front-End Development: vanilla JavaScript and GSAP projects, no framework */}
+  <section id="front-end-development" class="relative overflow-hidden pt-16">
+    <div class="relative z-10 container mx-auto px-6">
+      <div class="mx-auto mb-16 text-center">
+        <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Front-End Development</span>
+        <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+          Vanilla JavaScript, <span class="font-serif font-normal text-primary italic">motion that performs.</span>
+        </h2>
+        <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+          Interactive pages and apps built without a framework, in hand-written HTML, CSS, and JavaScript animated
+          with GSAP: a scroll-driven product launch page and a live sports-data app pulling from a public API.
+        </p>
+
+        {/* tool row: same logo badges as the cards, centered; hover shows each name */}
+        <TechIcons tech={frontEndTools} class="animation-delay-300 mt-8 animate-fade-in justify-center" />
+      </div>
+
+      {/* same 2-column grid as the other sections */}
+      <ul class="grid gap-8 md:grid-cols-2">
+        {frontEndProjects.map((project, idx) => (
+          <li>
+            <ProjectCard
+              class="h-full"
+              title={project.title}
+              description={project.description}
+              image={project.image}
+              link={project.link}
+              tech={project.tech}
+              methods={project.methods}
+              delay={(idx + 1) * 100}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* Framework Development: sites and apps built with Astro and React */}
+  <section id="framework-development" class="relative overflow-hidden pt-16">
+    <div class="relative z-10 container mx-auto px-6">
+      <div class="mx-auto mb-16 text-center">
+        <span class="animate-fade-in text-sm font-medium tracking-wider text-secondary-foreground uppercase">Framework Development</span>
+        <h2 class="section-title animation-delay-100 mx-auto mt-4 mb-6 animate-fade-in font-bold text-balance text-secondary-foreground">
+          Modern frameworks, <span class="font-serif font-normal text-primary italic">built on solid foundations.</span>
+        </h2>
+        <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+          Sites and apps built with Astro and React, on the tools that come with them: TypeScript, Tailwind CSS, Vite,
+          and data-driven content. Each one is a complete, deployed project, from a multi-page reference site to a
+          full React app.
+        </p>
+
+        {/* tool row: same logo badges as the cards, centered; hover shows each name */}
+        <TechIcons tech={frameworkTools} class="animation-delay-300 mt-8 animate-fade-in justify-center" />
+      </div>
+
+      {/* same 2-column grid as the other sections */}
+      <ul class="grid gap-8 md:grid-cols-2">
+        {frameworkProjects.map((project, idx) => (
+          <li>
+            <ProjectCard
+              class="h-full"
+              title={project.title}
+              description={project.description}
+              image={project.image}
+              link={project.link}
+              tech={project.tech}
+              methods={project.methods}
               delay={(idx + 1) * 100}
             />
           </li>

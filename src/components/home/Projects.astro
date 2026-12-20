@@ -2,6 +2,8 @@
 // Projects section: header + project cards, ported from React's Projects.jsx.
 //   <Projects />      home page: 3 projects, picked at random on every visit
 //   <Projects all />  /projects page: every project, header as the page's h1
+// /projects page: ad-tech projects only (the other card sections live in src/pages/projects.astro).
+// Home page: picks from ad-tech, front-end, and framework projects together.
 // Mini-apps are not here; they render on the /projects page only.
 // Home page only: a row of 3 live banners (BannerCard) above the projects.
 
@@ -10,7 +12,7 @@ import TechIcons from "@/components/TechIcons.astro";
 import type { TechKey } from "@/data/tech";
 import BannerCard from "@/components/BannerCard.astro";
 import Link from "@/components/ui/Link.astro";
-import { projects, banners } from "@/data/projects";
+import { projects, frontEndProjects, frameworkProjects, banners } from "@/data/projects";
 import { withBase } from "@/lib/url";
 
 type Props = {
@@ -21,6 +23,10 @@ const { all = false } = Astro.props;
 
 const homeCount = 3; // how many projects the home page shows
 const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
+
+// cards to render: /projects page = ad-tech projects only; home page = every card project,
+// so the random 3 can come from any section
+const cardProjects = all ? projects : [...projects, ...frontEndProjects, ...frameworkProjects];
 
 // tool row (/projects page only): every tool used across the project cards, no repeats,
 // in the order they first appear. Add a tool to a project's `tech` list and it shows up here too.
@@ -55,11 +61,10 @@ const projectTools = [...new Set(projects.flatMap((project) => project.tech))] a
             </span>
           </Heading>
           <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
-            HTML5 banner campaigns for major brands, a client-facing staging site
-            for banner review, and live API-driven modules, alongside a
-            scroll-driven launch page, a feed-driven DCO banner set, and a
-            weather-reactive digital out-of-home billboard. Selected work also
-            includes stand alone React apps and an html5 ad validator platform.
+            HTML5 banner campaigns for major brands, a feed-driven DCO banner
+            set, and a weather-reactive digital out-of-home billboard, plus the
+            tools that support them: a client-facing staging site for banner
+            review and an HTML5 ad validator for pre-trafficking QA.
           </p>
         </>
       ) : (
@@ -117,7 +122,7 @@ const projectTools = [...new Set(projects.flatMap((project) => project.tech))] a
       id={all ? undefined : "home-projects"}
       class:list={["grid gap-8 md:grid-cols-2", !all && "lg:grid-cols-3"]}
     >
-      {projects.map((project, idx) => (
+      {cardProjects.map((project, idx) => (
         <li hidden={!all && idx >= homeCount}>
           <ProjectCard
             class="h-full"
