@@ -12,7 +12,12 @@ import TechIcons from "@/components/TechIcons.astro";
 import type { TechKey } from "@/data/tech";
 import BannerCard from "@/components/BannerCard.astro";
 import Link from "@/components/ui/Link.astro";
-import { projects, frontEndProjects, frameworkProjects, banners } from "@/data/projects";
+import {
+  projects,
+  frontEndProjects,
+  frameworkProjects,
+  banners,
+} from "@/data/projects";
 import { withBase } from "@/lib/url";
 
 type Props = {
@@ -26,11 +31,15 @@ const Heading = all ? "h1" : "h2"; // the /projects page needs one h1
 
 // cards to render: /projects page = ad-tech projects only; home page = every card project,
 // so the random 3 can come from any section
-const cardProjects = all ? projects : [...projects, ...frontEndProjects, ...frameworkProjects];
+const cardProjects = all
+  ? projects
+  : [...projects, ...frontEndProjects, ...frameworkProjects];
 
 // tool row (/projects page only): every tool used across the project cards, no repeats,
 // in the order they first appear. Add a tool to a project's `tech` list and it shows up here too.
-const projectTools = [...new Set(projects.flatMap((project) => project.tech))] as TechKey[];
+const projectTools = [
+  ...new Set(projects.flatMap((project) => project.tech)),
+] as TechKey[];
 ---
 
 {/* id="projects" = this section's anchor; pt-32 clears the fixed nav */}
@@ -79,24 +88,30 @@ const projectTools = [...new Set(projects.flatMap((project) => project.tech))] a
               &amp; applications.
             </span>
           </Heading>
-          <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+          {/* <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
             A sample of my work: live HTML5 banners from brand campaigns, plus
             ad-tech tools, dynamic and digital out-of-home ad builds, and
             front-end apps. Each visit shows a different mix of projects, and
             the full collection is on the Projects page.
-          </p>
+          </p> */}
         </>
       )}
 
       {all && (
         /* tool row, /projects page only: same logo badges as the cards, centered; hover shows each name */
-        <TechIcons tech={projectTools} class="animation-delay-300 mt-8 animate-fade-in justify-center" />
+        <TechIcons
+          tech={projectTools}
+          class="animation-delay-300 mt-8 animate-fade-in justify-center"
+        />
       )}
     </div>
 
     {!all && (
       /* live banners: same grid as the project cards below, so the cards line up at every width */
-      <ul class="mb-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3" aria-label="Live banners">
+      <ul
+        class="mb-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+        aria-label="Live banners"
+      >
         {banners.map((banner, idx) => (
           <li>
             <BannerCard
@@ -139,8 +154,7 @@ const projectTools = [...new Set(projects.flatMap((project) => project.tech))] a
       ))}
     </ul>
 
-    {!all && // is:inline = runs right here while the page loads (not bundled and deferred),
-    // so the random 3 are in place before the first paint
+    {!all && // so the random 3 are in place before the first paint // is:inline = runs right here while the page loads (not bundled and deferred),
 
     <script is:inline define:vars={{ homeCount }}>
       (() => {

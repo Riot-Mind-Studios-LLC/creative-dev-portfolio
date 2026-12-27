@@ -54,8 +54,10 @@ const { title, content, links = defaultContent.links } = Astro.props;
     avatar: photo with the favicon logo stacked on top of it.
     On hover the photo (and its ring) fades out and the logo fades in at the same size;
     the logo has its own ring, so it replaces the border. Styles: .hero-avatar in global.css
+    avatar-intro (home page only) = starts as the logo, then spins into the photo once the
+    page has loaded (animateAvatar in src/scripts/home.ts, which removes the class at the end)
   */}
-  <div class="hero-avatar">
+  <div class:list={["hero-avatar", !title && "avatar-intro"]}>
     <img class="hero-photo" src={HeroImage.src} alt="Adrian Velazquez" />
     <img
       class="hero-logo"
@@ -94,14 +96,15 @@ const { title, content, links = defaultContent.links } = Astro.props;
       <p class="section-copy text-lg text-muted-foreground">
         Hi, I'm Adrian Velazquez — a Creative Developer from
         <span class="font-semibold">New York City</span> that specializes in
-        front-end development with focus on
+        front-end web development with focus on
         <span class="font-semibold">
-          Animated Ad Banners, Digital Ad Creative and Web Applications.
+          Animated Ad Banners, Content-Driven Pages, Digital Ad Creative and Web
+          Applications.
         </span>
-        I bridge design, code, and business — building products &amp;
-        experiences end-to-end, not just interfaces. I work with producers,
-        account teams, and clients to solve ad tech problems in operations from
-        spec through delivery.
+        I work with producers, account teams, and clients to solve ad tech
+        problems from spec through delivery.
+        {/* I bridge design, code, and business — building products &amp;
+        experiences end-to-end, not just interfaces. */}
       </p>
     </>
   )}

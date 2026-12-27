@@ -177,20 +177,20 @@ const brands = [
           Real growth.
         </span>
       </h2>
-      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+      {/* <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
         10+ years developing rich-media ad banners and working in operations
         with major agencies and global brands, backed by formal computer science
         and business education. Now expanding that foundation into modern
         front-end development, with continued exposure of marketing-tech and
         back-end ad operations.
-      </p>
+      </p> */}
     </div>
 
-    {/* timeline */}
-    <div class="relative">
+    {/* timeline; the timeline-* classes are hooks for the scroll animation (src/scripts/home.ts) */}
+    <div class="timeline relative">
       {/* vertical line: left edge on phones, center from md; fades out toward the bottom */}
       <div
-        class="absolute top-0 bottom-0 left-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:left-1/2 md:-translate-x-1/2"
+        class="timeline-line absolute top-0 bottom-0 left-0 w-0.5 bg-linear-to-b from-primary/70 via-primary/30 to-transparent md:left-1/2 md:-translate-x-1/2"
         aria-hidden="true"
       ></div>
 
@@ -199,13 +199,10 @@ const brands = [
           // even items sit left of the line (right-aligned), odd items sit right of it
           const isLeft = idx % 2 === 0;
           return (
-            <li
-              class="relative grid animate-fade-in gap-8 md:grid-cols-2"
-              style={`animation-delay: ${(idx + 1) * 150}ms`}
-            >
+            <li class="timeline-item relative grid gap-8 md:grid-cols-2">
               {/* timeline dot; the current role gets a pulsing ring */}
               <div
-                class="absolute top-0 left-0 z-10 size-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-background md:left-1/2"
+                class="timeline-dot absolute top-0 left-0 z-10 size-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-background md:left-1/2"
                 aria-hidden="true"
               >
                 {exp.current && (
@@ -216,7 +213,7 @@ const brands = [
               {/* card */}
               <div
                 class:list={[
-                  "min-w-0 pl-8 md:pl-0",
+                  "timeline-card min-w-0 pl-8 md:pl-0",
                   isLeft ? "md:pr-16 md:text-right" : "md:col-start-2 md:pl-16",
                 ]}
               >

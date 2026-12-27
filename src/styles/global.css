@@ -457,6 +457,26 @@
     }
   }
 
+  /* home page load: show the logo first, before any script runs, so the photo never flashes.
+     src/scripts/home.ts spins the logo into the photo, then removes the avatar-intro class.
+     The media query skips all this (photo shows right away) for visitors who asked for
+     reduced motion or have JavaScript turned off. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .hero-avatar.avatar-intro {
+      img {
+        transition: none; /* GSAP is in charge here; the hover transitions would lag behind it */
+      }
+      .hero-photo {
+        opacity: 0;
+      }
+      .hero-logo {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+      }
+    }
+  }
+
   /* smaller avatar (blog page header); everything else is shared */
   .hero-avatar-sm {
     --_size: 90px;

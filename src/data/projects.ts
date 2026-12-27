@@ -59,7 +59,14 @@ export const projects: Project[] = [
       "Campaign QA Preflight is a browser-based validator that simulates an ad operations team’s pre-trafficking check, using fictional campaign data and no ad server connection. Built in vanilla HTML, CSS, and JavaScript, it reads a banner .zip without running its code and compares it with the selected placement through 10 checks covering package structure, file weight, backup image, dimensions, clickTag setup, click URL, referenced files, and secure and external calls. Each problem includes a plain-English explanation and suggested fix. The tool then assigns a verdict and adds the banner to a trafficking sheet. To use it, select a placement, upload a banner .zip or try a built-in sample, and click Run QA check. Fix any problems, rerun the check, then repeat for each placement and download the CSV.",
     image: project11,
     tech: ["html", "css", "javascript"], // from the description: "Built in vanilla HTML, CSS, and JavaScript"
-    methods: ["Ad Operations", "Campaign QA", "Creative QA", "Insertion Orders", "Ad Trafficking", "Click Tracking"],
+    methods: [
+      "Ad Operations",
+      "Campaign QA",
+      "Creative QA",
+      "Insertion Orders",
+      "Ad Trafficking",
+      "Click Tracking",
+    ],
     link: withBase("apps/campaign-qa-preflight/index.html"),
   },
   {
@@ -77,7 +84,13 @@ export const projects: Project[] = [
       "One 300x250 HTML5 banner template driven by an eight-row data feed, producing eight targeted ads from a single build: six city audiences, a retargeting ad, and a conquest ad. Each row sets the headline, offer, paint color, call to action, and a tagged click URL. Built on my machine.js GSAP framework with auto-fit copy, the banner weighs about 79 KB with no image files. A preview page shows every variant side by side with the feed that produced it. Adding a new ad means adding a row to the feed, with no changes to the template code, and the same feed fields map directly onto an ad server's dynamic content in Campaign Manager 360 or Flashtalking. The animation runs as a three-frame builderTimeLine sequence, from the car driving in with the headline, to the offer, to an end frame with the paint swatch and a call-to-action button that pulses on hover.",
     image: project10,
     tech: ["html", "javascript", "gsap"], // HTML5 banner on the machine.js GSAP framework (from the description)
-    methods: ["Dynamic Ad Creative", "DCO", "Dynamic Creative", "Programmatic", "Data Feed"],
+    methods: [
+      "Dynamic Ad Creative",
+      "DCO",
+      "Dynamic Creative",
+      "Programmatic",
+      "Data Feed",
+    ],
     link: withBase("apps/orrin-dco/index.html"),
   },
   {
@@ -105,7 +118,7 @@ export const frontEndProjects: Project[] = [
   {
     title: "NBA Recent Game Tracker",
     description:
-      "NBA Recent Game Tracker is a vanilla JavaScript app that pulls live data from TheSportsDB API. It as an interactive picker: click any of the 30 NBA team badges to load that team’s most recent home game. The API returns the most recent game for the team selected, their opponent and the final scores. The header becomes a badge-vs-badge matchup, and the game card shows the date, opponent, and a win/loss-colored score. GSAP animates each load, and timed fetches, data checks, and loading and error states keep it stable.",
+      "NBA Recent Game Tracker is a vanilla JavaScript app that pulls live data from TheSportsDB API. It has an interactive picker: click any of the 30 NBA team badges to load that team’s most recent home game. The API returns the most recent game for the team selected, their opponent and the final scores. The header becomes a badge-vs-badge matchup, and the game card shows the date, opponent, and a win/loss-colored score. GSAP animates each load, and timed fetches, data checks, and loading and error states keep it stable.",
     image: project7,
     tech: ["html", "css", "javascript", "gsap"],
     methods: ["REST API", "TheSportsDB.com"],
@@ -121,7 +134,12 @@ export const frameworkProjects: Project[] = [
       "A reference site for standard digital ad formats, built with Astro 7, TypeScript, and Tailwind CSS v4. Each of the seven formats, from the 300×50 mobile banner to the 970×250 billboard, is a Markdown file in a schema-checked content collection, and Astro generates its page at build time: an IAB specs table, a real banner running at true size with replay, a to-scale wireframe showing where the format sits on a news page, a numbered QA checklist, and related formats. Category pages and filter tabs build themselves from the same data, view transitions animate between the grid and each format page, and hero images are served as AVIF and WebP.",
     image: project12,
     tech: ["astro", "typescript", "tailwind", "gsap", "claude"],
-    methods: ["Content Collections", "Static Site", "IAB Ad Specs", "Creative QA"],
+    methods: [
+      "Content Collections",
+      "Static Site",
+      "IAB Ad Specs",
+      "Creative QA",
+    ],
     link: "https://riot-mind-studios-llc.github.io/astro-ad-spec-library/", // separate site: full URL, no withBase
   },
   {
@@ -185,21 +203,24 @@ export type Banner = {
 export const banners: Banner[] = [
   {
     title: "Mercedes-Benz Cinderella",
-    description: "Animated 300×250 HTML5 banner (2021), built on my machine.js GSAP framework.",
+    description:
+      "Animated 300×250 HTML5 banner (2021), built on my machine.js GSAP framework.",
     brand: "Mercedes-Benz",
     src: withBase("apps/banner-projects/banners/project-01/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
   {
     title: "Dexcom G7 Medicare",
-    description: "Animated 300×250 HTML5 banner for a Medicare audience, built on my machine.js GSAP framework.",
+    description:
+      "Animated 300×250 HTML5 banner for a Medicare audience, built on my machine.js GSAP framework.",
     brand: "Dexcom",
     src: withBase("banners/dexcom-300x250/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
   },
   {
     title: "Captain D's Cajun Catfish",
-    description: "Animated 300×250 HTML5 banner (2023), built on my machine.js GSAP framework.",
+    description:
+      "Animated 300×250 HTML5 banner (2023), built on my machine.js GSAP framework.",
     brand: "Captain D's",
     src: withBase("apps/banner-projects/banners/project-03/index.html"),
     tech: ["html", "css", "javascript", "gsap"],
@@ -211,7 +232,8 @@ export const banners: Banner[] = [
 export const adBanners: Banner[] = [
   {
     title: "Mercedes-Benz Canada Holiday Offer",
-    description: "Snowfall particles over a holiday model offer, built on my machine.js GSAP framework and its particles add-on.",
+    description:
+      "Snowfall particles over a holiday model offer, built on my machine.js GSAP framework and its particles add-on.",
     brand: "Mercedes-Benz",
     industry: "Automotive",
     src: withBase("banners/mb-300x250/index.html"),
@@ -219,7 +241,8 @@ export const adBanners: Banner[] = [
   },
   {
     title: "QUVIVIQ ISI Update",
-    description: "Pharma banner with a scrolling, expandable ISI (Important Safety Information) panel, built on machine.js.",
+    description:
+      "Pharma banner with a scrolling, expandable ISI (Important Safety Information) panel, built on machine.js.",
     brand: "Idorsia",
     industry: "Pharmaceutical",
     src: withBase("banners/quviviq-300x250/index.html"),
@@ -227,7 +250,8 @@ export const adBanners: Banner[] = [
   },
   {
     title: "Band-Aid Pro Heal",
-    description: "Side-by-side wound comparison with an animated day counter, built on machine.js.",
+    description:
+      "Side-by-side wound comparison with an animated day counter, built on machine.js.",
     brand: "Band-Aid",
     industry: "Consumer Health",
     src: withBase("banners/band-aid-300x250/index.html"),
@@ -235,7 +259,8 @@ export const adBanners: Banner[] = [
   },
   {
     title: "White Castle Chicken Rings",
-    description: "Slot-machine jackpot sequence that lands on a price offer, built on machine.js.",
+    description:
+      "Slot-machine jackpot sequence that lands on a price offer, built on machine.js.",
     brand: "White Castle",
     industry: "Food & Beverage",
     src: withBase("banners/wc-300x250/index.html"),
@@ -243,7 +268,8 @@ export const adBanners: Banner[] = [
   },
   {
     title: "Captain D's Combos",
-    description: "Frosted-glass reveal into rotating combo plates, built on machine.js.",
+    description:
+      "Frosted-glass reveal into rotating combo plates, built on machine.js.",
     brand: "Captain D's",
     industry: "Food & Beverage",
     src: withBase("banners/captain-ds-300x250/index.html"),
@@ -251,7 +277,8 @@ export const adBanners: Banner[] = [
   },
   {
     title: "Android Travel",
-    description: "Phone and app-card sequence, hand-coded with GSAP TimelineLite.",
+    description:
+      "Phone and app-card sequence, hand-coded with GSAP TimelineLite.",
     brand: "Android",
     industry: "Tech",
     src: withBase("banners/android-300x250/index.html"),

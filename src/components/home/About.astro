@@ -69,7 +69,7 @@ const highlights = [
         Operations.
       </h2>
 
-      <div class="animation-delay-200 animate-fade-in space-y-4 text-muted-foreground">
+      {/* <div class="animation-delay-200 animate-fade-in space-y-4 text-muted-foreground">
         <p class="section-copy">
           I’m a Creative Developer with 10+ years of hand-coding HTML5 animated
           ad units in JavaScript, CSS, and GSAP (GreenSock) for major agencies
@@ -83,16 +83,17 @@ const highlights = [
           <span class="font-semibold">Astro</span>, building real applications
           from the ground up.
         </p>
-      </div>
+      </div> */}
     </div>
 
-    {/* highlight cards: 1 per row on phones, 2 from sm, 3 from lg */}
+    {/* highlight cards: 1 per row on phones, 2 from sm, 3 from lg
+         about-card / about-icon = hooks for the scroll animation (src/scripts/home.ts) */}
     <ul class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {highlights.map((item) => (
-        <li class="glass animate-fade-in rounded-2xl p-6">
+        <li class="about-card glass rounded-2xl p-6">
           <div class="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-primary/10 hover:bg-primary/20">
             <svg
-              class="size-6 text-primary"
+              class="about-icon size-6 text-primary"
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="none"

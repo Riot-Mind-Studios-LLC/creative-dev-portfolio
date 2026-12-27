@@ -118,11 +118,11 @@ const inactiveTab = [
           to Components.
         </span>
       </h2>
-      <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
+      {/* <p class="section-copy animation-delay-200 animate-fade-in text-muted-foreground">
         A decade of animation, a growing production foundation, marketing
         technologies, ad operations and the business and design tools I use to
         ship real work.
-      </p>
+      </p> */}
 
       {/* stack row: same logo badges as the project cards, centered; hover shows each name */}
       <TechIcons
@@ -151,12 +151,14 @@ const inactiveTab = [
       })}
     </div>
 
-    {/* skill cards: 1 per row on phones, 2 from sm, 3 from lg */}
+    {/* skill cards: 1 per row on phones, 2 from sm, 3 from lg
+         skill-fill / skill-percent / data-level = hooks for the scroll animation (src/scripts/home.ts) */}
     <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {skills.map((skill) => (
         <li
           class="skill-card glass animation-delay-300 animate-fade-in rounded-lg border border-primary/30 p-6 transition-all"
           data-category={skill.category}
+          data-level={skill.level}
           hidden={skill.category !== defaultCategory}
         >
           <div class="mb-4 text-left">
@@ -168,21 +170,24 @@ const inactiveTab = [
             aria-hidden="true"
           >
             <div
-              class="h-2 rounded-full bg-primary"
+              class="skill-fill h-2 rounded-full bg-primary"
               style={`width: ${skill.level}%`}
             ></div>
           </div>
           <div class="mt-1 text-right">
             <span
               class:list={[
-                "text-sm",
+                "skill-percent text-sm",
                 skill.level >= 85
                   ? "font-semibold text-primary"
                   : "text-muted-foreground",
               ]}
+              aria-hidden="true"
             >
               {skill.level}%
             </span>
+            {/* the visible number counts up on scroll, so screen readers get this fixed copy */}
+            <span class="sr-only">{skill.level}%</span>
           </div>
         </li>
       ))}
